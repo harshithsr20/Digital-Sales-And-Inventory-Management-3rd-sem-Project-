@@ -42,7 +42,7 @@ a{color:inherit;text-decoration:none}a:hover{color:var(--ink)}
         
           <a href="billingPage.html" style="padding: 10px 16px; border-radius: 12px; font-weight: 500; border: 1px solid transparent; background: transparent; color: var(--muted); box-shadow: none">Billing</a>
         
-          <a href="mainDashboard.html#inventory" style="padding: 10px 16px; border-radius: 12px; font-weight: 500; border: 1px solid transparent; background: transparent; color: var(--muted); box-shadow: none">Inventory</a>
+          <a href="inventory.html" style="padding: 10px 16px; border-radius: 12px; font-weight: 500; border: 1px solid transparent; background: transparent; color: var(--muted); box-shadow: none">Inventory</a>
         
           <a href="analytics.html" style="padding: 10px 16px; border-radius: 12px; font-weight: 500; border: 1px solid var(--line); background: var(--elev); color: var(--ink); box-shadow: inset 0 -2px 0 0 var(--accent)">Analytics</a>
         
@@ -60,7 +60,7 @@ a{color:inherit;text-decoration:none}a:hover{color:var(--ink)}
   </div>
   <div id="menuOpen" hidden="">
     <div style="border-top: 1px solid var(--line); background: var(--bg); padding: 12px 16px; display: flex; flex-direction: column; gap: 4px">
-      <a href="mainDashboard.html" style="padding: 12px; border-radius: 8px; color: var(--muted); background: transparent">Dashboard</a><a href="catalogue.html" style="padding: 12px; border-radius: 8px; color: var(--muted); background: transparent">Catalogue</a><a href="billingPage.html" style="padding: 12px; border-radius: 8px; color: var(--muted); background: transparent">Billing</a><a href="mainDashboard.html#inventory" style="padding: 12px; border-radius: 8px; color: var(--muted); background: transparent">Inventory</a><a href="analytics.html" style="padding: 12px; border-radius: 8px; color: var(--ink); background: var(--elev)">Analytics</a>
+      <a href="mainDashboard.html" style="padding: 12px; border-radius: 8px; color: var(--muted); background: transparent">Dashboard</a><a href="catalogue.html" style="padding: 12px; border-radius: 8px; color: var(--muted); background: transparent">Catalogue</a><a href="billingPage.html" style="padding: 12px; border-radius: 8px; color: var(--muted); background: transparent">Billing</a><a href="inventory.html" style="padding: 12px; border-radius: 8px; color: var(--muted); background: transparent">Inventory</a><a href="analytics.html" style="padding: 12px; border-radius: 8px; color: var(--ink); background: var(--elev)">Analytics</a>
     </div>
   </div>
 </header>
@@ -70,7 +70,7 @@ a{color:inherit;text-decoration:none}a:hover{color:var(--ink)}
   <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 8px">
     <div>
       <h1 class="disp" style="margin: 0; font-size: 36px; letter-spacing: -0.035em">Analytics</h1>
-      <div class="mono" style="color: var(--muted); font-size: 12px; margin-top: 6px">Wed, 9 Dec 2026 · sample data</div>
+      <div id="analytics-date" class="mono" style="color: var(--muted); font-size: 12px; margin-top: 6px">— · awaiting live data</div>
     </div>
     <button type="button" style="font: inherit; font-weight: 600; font-size: 12px; padding: 12px 16px; border: 0; border-radius: 2px; background: var(--accent); color: var(--onaccent); cursor: pointer" id="export-btn">Export CSV</button>
   </div>
@@ -79,29 +79,29 @@ a{color:inherit;text-decoration:none}a:hover{color:var(--ink)}
     
       <div class="card">
         <div style="color: var(--muted); font-size: 12px">Today's sales</div>
-        <div class="mono" style="font-size: 28px; font-weight: 600; margin: 8px 0">₹1,48,920</div>
-        <span class="mono" style="font-size: 11px; padding: 2px 8px; border-radius: 4px; color: var(--ok); background: var(--okbg)">+14.2%</span>
+        <div class="mono" style="font-size: 28px; font-weight: 600; margin: 8px 0">₹0</div>
+        <span class="mono" style="font-size: 11px; padding: 2px 8px; border-radius: 4px; color: var(--muted); background: var(--elev)">0.0%</span>
         <span style="font-size: 12px; color: var(--muted); margin-left: 6px">vs yesterday</span>
       </div>
     
       <div class="card">
         <div style="color: var(--muted); font-size: 12px">Invoices</div>
-        <div class="mono" style="font-size: 28px; font-weight: 600; margin: 8px 0">42</div>
-        <span class="mono" style="font-size: 11px; padding: 2px 8px; border-radius: 4px; color: var(--ok); background: var(--okbg)">+5</span>
+        <div class="mono" style="font-size: 28px; font-weight: 600; margin: 8px 0">0</div>
+        <span class="mono" style="font-size: 11px; padding: 2px 8px; border-radius: 4px; color: var(--muted); background: var(--elev)">0</span>
         <span style="font-size: 12px; color: var(--muted); margin-left: 6px">vs yesterday</span>
       </div>
     
       <div class="card">
         <div style="color: var(--muted); font-size: 12px">Average bill</div>
-        <div class="mono" style="font-size: 28px; font-weight: 600; margin: 8px 0">₹3,546</div>
-        <span class="mono" style="font-size: 11px; padding: 2px 8px; border-radius: 4px; color: var(--ok); background: var(--okbg)">+0.4%</span>
+        <div class="mono" style="font-size: 28px; font-weight: 600; margin: 8px 0">₹0</div>
+        <span class="mono" style="font-size: 11px; padding: 2px 8px; border-radius: 4px; color: var(--muted); background: var(--elev)">0.0%</span>
         <span style="font-size: 12px; color: var(--muted); margin-left: 6px">vs yesterday</span>
       </div>
     
       <div class="card">
         <div style="color: var(--muted); font-size: 12px">Gross profit (18%)</div>
-        <div class="mono" style="font-size: 28px; font-weight: 600; margin: 8px 0">₹26,806</div>
-        <span class="mono" style="font-size: 11px; padding: 2px 8px; border-radius: 4px; color: var(--ok); background: var(--okbg)">+14.2%</span>
+        <div class="mono" style="font-size: 28px; font-weight: 600; margin: 8px 0">₹0</div>
+        <span class="mono" style="font-size: 11px; padding: 2px 8px; border-radius: 4px; color: var(--muted); background: var(--elev)">0.0%</span>
         <span style="font-size: 12px; color: var(--muted); margin-left: 6px">vs yesterday</span>
       </div>
     
@@ -110,66 +110,66 @@ a{color:inherit;text-decoration:none}a:hover{color:var(--ink)}
   <section class="split">
     <div class="card">
       <h2 class="disp" style="margin: 0; font-size: 18px">Today by hour</h2>
-      <div style="color: var(--muted); font-size: 12px; margin-top: 4px">Peak 17:00 · <span class="mono">₹22,400</span></div>
+      <div style="color: var(--muted); font-size: 12px; margin-top: 4px">Peak — · <span class="mono">₹0</span></div>
       <div style="display: flex; align-items: flex-end; gap: 8px; height: 200px; margin-top: 20px">
         
-          <div title="9:00 ₹6,200" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
-            <span class="mono" style="font-size: 10px; color: var(--muted)">6k</span>
-            <div style="width: 100%; height: 42px; background: var(--accent); border-radius: 3px 3px 0 0"></div>
+          <div title="9:00 ₹0" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
+            <span class="mono" style="font-size: 10px; color: var(--muted)">₹0</span>
+            <div style="width: 100%; height: 2px; background: var(--line); border-radius: 3px 3px 0 0"></div>
             <span class="mono" style="font-size: 10px; color: var(--muted)">09</span>
           </div>
         
-          <div title="10:00 ₹11,800" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
-            <span class="mono" style="font-size: 10px; color: var(--muted)">12k</span>
-            <div style="width: 100%; height: 79px; background: var(--accent); border-radius: 3px 3px 0 0"></div>
+          <div title="10:00 ₹0" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
+            <span class="mono" style="font-size: 10px; color: var(--muted)">₹0</span>
+            <div style="width: 100%; height: 2px; background: var(--line); border-radius: 3px 3px 0 0"></div>
             <span class="mono" style="font-size: 10px; color: var(--muted)">10</span>
           </div>
         
-          <div title="11:00 ₹18,400" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
-            <span class="mono" style="font-size: 10px; color: var(--muted)">18k</span>
-            <div style="width: 100%; height: 123px; background: var(--accent); border-radius: 3px 3px 0 0"></div>
+          <div title="11:00 ₹0" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
+            <span class="mono" style="font-size: 10px; color: var(--muted)">₹0</span>
+            <div style="width: 100%; height: 2px; background: var(--line); border-radius: 3px 3px 0 0"></div>
             <span class="mono" style="font-size: 10px; color: var(--muted)">11</span>
           </div>
         
-          <div title="12:00 ₹21,300" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
-            <span class="mono" style="font-size: 10px; color: var(--muted)">21k</span>
-            <div style="width: 100%; height: 143px; background: var(--accent); border-radius: 3px 3px 0 0"></div>
+          <div title="12:00 ₹0" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
+            <span class="mono" style="font-size: 10px; color: var(--muted)">₹0</span>
+            <div style="width: 100%; height: 2px; background: var(--line); border-radius: 3px 3px 0 0"></div>
             <span class="mono" style="font-size: 10px; color: var(--muted)">12</span>
           </div>
         
-          <div title="13:00 ₹14,600" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
-            <span class="mono" style="font-size: 10px; color: var(--muted)">15k</span>
-            <div style="width: 100%; height: 98px; background: var(--accent); border-radius: 3px 3px 0 0"></div>
+          <div title="13:00 ₹0" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
+            <span class="mono" style="font-size: 10px; color: var(--muted)">₹0</span>
+            <div style="width: 100%; height: 2px; background: var(--line); border-radius: 3px 3px 0 0"></div>
             <span class="mono" style="font-size: 10px; color: var(--muted)">13</span>
           </div>
         
-          <div title="14:00 ₹9,800" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
-            <span class="mono" style="font-size: 10px; color: var(--muted)">10k</span>
-            <div style="width: 100%; height: 66px; background: var(--accent); border-radius: 3px 3px 0 0"></div>
+          <div title="14:00 ₹0" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
+            <span class="mono" style="font-size: 10px; color: var(--muted)">₹0</span>
+            <div style="width: 100%; height: 2px; background: var(--line); border-radius: 3px 3px 0 0"></div>
             <span class="mono" style="font-size: 10px; color: var(--muted)">14</span>
           </div>
         
-          <div title="15:00 ₹13,900" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
-            <span class="mono" style="font-size: 10px; color: var(--muted)">14k</span>
-            <div style="width: 100%; height: 93px; background: var(--accent); border-radius: 3px 3px 0 0"></div>
+          <div title="15:00 ₹0" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
+            <span class="mono" style="font-size: 10px; color: var(--muted)">₹0</span>
+            <div style="width: 100%; height: 2px; background: var(--line); border-radius: 3px 3px 0 0"></div>
             <span class="mono" style="font-size: 10px; color: var(--muted)">15</span>
           </div>
         
-          <div title="16:00 ₹19,700" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
-            <span class="mono" style="font-size: 10px; color: var(--muted)">20k</span>
-            <div style="width: 100%; height: 132px; background: var(--accent); border-radius: 3px 3px 0 0"></div>
+          <div title="16:00 ₹0" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
+            <span class="mono" style="font-size: 10px; color: var(--muted)">₹0</span>
+            <div style="width: 100%; height: 2px; background: var(--line); border-radius: 3px 3px 0 0"></div>
             <span class="mono" style="font-size: 10px; color: var(--muted)">16</span>
           </div>
         
-          <div title="17:00 ₹22,400" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
-            <span class="mono" style="font-size: 10px; color: var(--muted)">22k</span>
-            <div style="width: 100%; height: 150px; background: var(--accent); border-radius: 3px 3px 0 0"></div>
+          <div title="17:00 ₹0" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
+            <span class="mono" style="font-size: 10px; color: var(--muted)">₹0</span>
+            <div style="width: 100%; height: 2px; background: var(--line); border-radius: 3px 3px 0 0"></div>
             <span class="mono" style="font-size: 10px; color: var(--muted)">17</span>
           </div>
         
-          <div title="18:00 ₹10,820" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
-            <span class="mono" style="font-size: 10px; color: var(--muted)">11k</span>
-            <div style="width: 100%; height: 72px; background: var(--accent); border-radius: 3px 3px 0 0"></div>
+          <div title="18:00 ₹0" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
+            <span class="mono" style="font-size: 10px; color: var(--muted)">₹0</span>
+            <div style="width: 100%; height: 2px; background: var(--line); border-radius: 3px 3px 0 0"></div>
             <span class="mono" style="font-size: 10px; color: var(--muted)">18</span>
           </div>
         
@@ -179,23 +179,23 @@ a{color:inherit;text-decoration:none}a:hover{color:var(--ink)}
       <h2 class="disp" style="margin: 0 0 16px; font-size: 18px">Payment mix</h2>
       
         <div style="margin-bottom: 18px">
-          <div style="display: flex; justify-content: space-between; margin-bottom: 6px"><span>UPI</span><span class="mono">₹62,540 · 42%</span></div>
-          <div style="height: 6px; background: var(--line); border-radius: 3px"><div style="height: 6px; width: 42%; background: var(--accent); border-radius: 3px"></div></div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 6px"><span>UPI</span><span class="mono">₹0 · 0%</span></div>
+          <div style="height: 6px; background: var(--line); border-radius: 3px"><div style="height: 6px; width: 0%; background: var(--accent); border-radius: 3px"></div></div>
         </div>
       
         <div style="margin-bottom: 18px">
-          <div style="display: flex; justify-content: space-between; margin-bottom: 6px"><span>Cash</span><span class="mono">₹38,720 · 26%</span></div>
-          <div style="height: 6px; background: var(--line); border-radius: 3px"><div style="height: 6px; width: 26%; background: var(--accent); border-radius: 3px"></div></div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 6px"><span>Cash</span><span class="mono">₹0 · 0%</span></div>
+          <div style="height: 6px; background: var(--line); border-radius: 3px"><div style="height: 6px; width: 0%; background: var(--accent); border-radius: 3px"></div></div>
         </div>
       
         <div style="margin-bottom: 18px">
-          <div style="display: flex; justify-content: space-between; margin-bottom: 6px"><span>Credit</span><span class="mono">₹35,210 · 24%</span></div>
-          <div style="height: 6px; background: var(--line); border-radius: 3px"><div style="height: 6px; width: 24%; background: var(--accent); border-radius: 3px"></div></div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 6px"><span>Credit</span><span class="mono">₹0 · 0%</span></div>
+          <div style="height: 6px; background: var(--line); border-radius: 3px"><div style="height: 6px; width: 0%; background: var(--accent); border-radius: 3px"></div></div>
         </div>
       
         <div style="margin-bottom: 18px">
-          <div style="display: flex; justify-content: space-between; margin-bottom: 6px"><span>Card</span><span class="mono">₹12,450 · 8%</span></div>
-          <div style="height: 6px; background: var(--line); border-radius: 3px"><div style="height: 6px; width: 8%; background: var(--accent); border-radius: 3px"></div></div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 6px"><span>Card</span><span class="mono">₹0 · 0%</span></div>
+          <div style="height: 6px; background: var(--line); border-radius: 3px"><div style="height: 6px; width: 0%; background: var(--accent); border-radius: 3px"></div></div>
         </div>
       
     </div>
@@ -205,79 +205,79 @@ a{color:inherit;text-decoration:none}a:hover{color:var(--ink)}
     <div class="card">
       <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px">
         <h2 class="disp" style="margin: 0; font-size: 18px">Sales per month</h2>
-        <div style="font-size: 12px; color: var(--muted)">Dec 2025 – Nov 2026, ₹ lakh · total <span class="mono" style="color: var(--ink)">₹407.9 L</span></div>
+        <div style="font-size: 12px; color: var(--muted)">Last 12 months, ₹ lakh · total <span class="mono" style="color: var(--ink)">₹0.0 L</span></div>
       </div>
       <div style="display: flex; align-items: flex-end; gap: 8px; height: 240px; margin-top: 20px">
         
-          <div title="Dec: ₹31.2 L" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
-            <span class="mono" style="font-size: 10px; color: var(--muted)">31.2</span>
-            <div style="width: 100%; height: 127px; background: var(--hover); border-radius: 3px 3px 0 0"></div>
+          <div title="Dec: ₹0.0 L" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
+            <span class="mono" style="font-size: 10px; color: var(--muted)">0.0</span>
+            <div style="width: 100%; height: 2px; background: var(--line); border-radius: 3px 3px 0 0"></div>
             <span class="mono" style="font-size: 10px; color: var(--muted)">Dec</span>
           </div>
         
-          <div title="Jan: ₹28.4 L" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
-            <span class="mono" style="font-size: 10px; color: var(--muted)">28.4</span>
-            <div style="width: 100%; height: 115px; background: var(--hover); border-radius: 3px 3px 0 0"></div>
+          <div title="Jan: ₹0.0 L" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
+            <span class="mono" style="font-size: 10px; color: var(--muted)">0.0</span>
+            <div style="width: 100%; height: 2px; background: var(--line); border-radius: 3px 3px 0 0"></div>
             <span class="mono" style="font-size: 10px; color: var(--muted)">Jan</span>
           </div>
         
-          <div title="Feb: ₹27.9 L" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
-            <span class="mono" style="font-size: 10px; color: var(--muted)">27.9</span>
-            <div style="width: 100%; height: 113px; background: var(--hover); border-radius: 3px 3px 0 0"></div>
+          <div title="Feb: ₹0.0 L" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
+            <span class="mono" style="font-size: 10px; color: var(--muted)">0.0</span>
+            <div style="width: 100%; height: 2px; background: var(--line); border-radius: 3px 3px 0 0"></div>
             <span class="mono" style="font-size: 10px; color: var(--muted)">Feb</span>
           </div>
         
-          <div title="Mar: ₹33.6 L" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
-            <span class="mono" style="font-size: 10px; color: var(--muted)">33.6</span>
-            <div style="width: 100%; height: 136px; background: var(--hover); border-radius: 3px 3px 0 0"></div>
+          <div title="Mar: ₹0.0 L" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
+            <span class="mono" style="font-size: 10px; color: var(--muted)">0.0</span>
+            <div style="width: 100%; height: 2px; background: var(--line); border-radius: 3px 3px 0 0"></div>
             <span class="mono" style="font-size: 10px; color: var(--muted)">Mar</span>
           </div>
         
-          <div title="Apr: ₹30.8 L" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
-            <span class="mono" style="font-size: 10px; color: var(--muted)">30.8</span>
-            <div style="width: 100%; height: 125px; background: var(--hover); border-radius: 3px 3px 0 0"></div>
+          <div title="Apr: ₹0.0 L" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
+            <span class="mono" style="font-size: 10px; color: var(--muted)">0.0</span>
+            <div style="width: 100%; height: 2px; background: var(--line); border-radius: 3px 3px 0 0"></div>
             <span class="mono" style="font-size: 10px; color: var(--muted)">Apr</span>
           </div>
         
-          <div title="May: ₹32.5 L" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
-            <span class="mono" style="font-size: 10px; color: var(--muted)">32.5</span>
-            <div style="width: 100%; height: 132px; background: var(--hover); border-radius: 3px 3px 0 0"></div>
+          <div title="May: ₹0.0 L" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
+            <span class="mono" style="font-size: 10px; color: var(--muted)">0.0</span>
+            <div style="width: 100%; height: 2px; background: var(--line); border-radius: 3px 3px 0 0"></div>
             <span class="mono" style="font-size: 10px; color: var(--muted)">May</span>
           </div>
         
-          <div title="Jun: ₹29.7 L" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
-            <span class="mono" style="font-size: 10px; color: var(--muted)">29.7</span>
-            <div style="width: 100%; height: 121px; background: var(--hover); border-radius: 3px 3px 0 0"></div>
+          <div title="Jun: ₹0.0 L" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
+            <span class="mono" style="font-size: 10px; color: var(--muted)">0.0</span>
+            <div style="width: 100%; height: 2px; background: var(--line); border-radius: 3px 3px 0 0"></div>
             <span class="mono" style="font-size: 10px; color: var(--muted)">Jun</span>
           </div>
         
-          <div title="Jul: ₹31.9 L" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
-            <span class="mono" style="font-size: 10px; color: var(--muted)">31.9</span>
-            <div style="width: 100%; height: 130px; background: var(--hover); border-radius: 3px 3px 0 0"></div>
+          <div title="Jul: ₹0.0 L" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
+            <span class="mono" style="font-size: 10px; color: var(--muted)">0.0</span>
+            <div style="width: 100%; height: 2px; background: var(--line); border-radius: 3px 3px 0 0"></div>
             <span class="mono" style="font-size: 10px; color: var(--muted)">Jul</span>
           </div>
         
-          <div title="Aug: ₹35.4 L" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
-            <span class="mono" style="font-size: 10px; color: var(--muted)">35.4</span>
-            <div style="width: 100%; height: 144px; background: var(--hover); border-radius: 3px 3px 0 0"></div>
+          <div title="Aug: ₹0.0 L" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
+            <span class="mono" style="font-size: 10px; color: var(--muted)">0.0</span>
+            <div style="width: 100%; height: 2px; background: var(--line); border-radius: 3px 3px 0 0"></div>
             <span class="mono" style="font-size: 10px; color: var(--muted)">Aug</span>
           </div>
         
-          <div title="Sep: ₹38.2 L" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
-            <span class="mono" style="font-size: 10px; color: var(--muted)">38.2</span>
-            <div style="width: 100%; height: 155px; background: var(--hover); border-radius: 3px 3px 0 0"></div>
+          <div title="Sep: ₹0.0 L" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
+            <span class="mono" style="font-size: 10px; color: var(--muted)">0.0</span>
+            <div style="width: 100%; height: 2px; background: var(--line); border-radius: 3px 3px 0 0"></div>
             <span class="mono" style="font-size: 10px; color: var(--muted)">Sep</span>
           </div>
         
-          <div title="Oct: ₹46.8 L" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
-            <span class="mono" style="font-size: 10px; color: var(--muted)">46.8</span>
-            <div style="width: 100%; height: 190px; background: var(--accent); border-radius: 3px 3px 0 0"></div>
+          <div title="Oct: ₹0.0 L" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
+            <span class="mono" style="font-size: 10px; color: var(--muted)">0.0</span>
+            <div style="width: 100%; height: 2px; background: var(--line); border-radius: 3px 3px 0 0"></div>
             <span class="mono" style="font-size: 10px; color: var(--muted)">Oct</span>
           </div>
         
-          <div title="Nov: ₹41.5 L" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
-            <span class="mono" style="font-size: 10px; color: var(--muted)">41.5</span>
-            <div style="width: 100%; height: 168px; background: var(--hover); border-radius: 3px 3px 0 0"></div>
+          <div title="Nov: ₹0.0 L" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
+            <span class="mono" style="font-size: 10px; color: var(--muted)">0.0</span>
+            <div style="width: 100%; height: 2px; background: var(--line); border-radius: 3px 3px 0 0"></div>
             <span class="mono" style="font-size: 10px; color: var(--muted)">Nov</span>
           </div>
         
@@ -289,68 +289,68 @@ a{color:inherit;text-decoration:none}a:hover{color:var(--ink)}
       
         <div style="display: grid; grid-template-columns: 36px 1fr 56px; align-items: center; gap: 8px; height: 20px">
           <span class="mono" style="font-size: 11px; color: var(--muted)">Jan</span>
-          <div style="position: relative; height: 8px"><div style="position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: var(--hover)"></div><div style="position: absolute; height: 8px; left: 32.051282051282044%; width: 17.948717948717952%; background: var(--bad)"></div></div>
-          <span class="mono" style="font-size: 11px; text-align: right; color: var(--bad)">-9.0%</span>
+          <div style="position: relative; height: 8px"><div style="position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: var(--hover)"></div><div style="position: absolute; height: 8px; left: 50%; width: 0%; background: var(--muted)"></div></div>
+          <span class="mono" style="font-size: 11px; text-align: right; color: var(--muted)">0.0%</span>
         </div>
       
         <div style="display: grid; grid-template-columns: 36px 1fr 56px; align-items: center; gap: 8px; height: 20px">
           <span class="mono" style="font-size: 11px; color: var(--muted)">Feb</span>
-          <div style="position: relative; height: 8px"><div style="position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: var(--hover)"></div><div style="position: absolute; height: 8px; left: 46.47887323943662%; width: 3.5211267605633756%; background: var(--bad)"></div></div>
-          <span class="mono" style="font-size: 11px; text-align: right; color: var(--bad)">-1.8%</span>
+          <div style="position: relative; height: 8px"><div style="position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: var(--hover)"></div><div style="position: absolute; height: 8px; left: 50%; width: 0%; background: var(--muted)"></div></div>
+          <span class="mono" style="font-size: 11px; text-align: right; color: var(--muted)">0.0%</span>
         </div>
       
         <div style="display: grid; grid-template-columns: 36px 1fr 56px; align-items: center; gap: 8px; height: 20px">
           <span class="mono" style="font-size: 11px; color: var(--muted)">Mar</span>
-          <div style="position: relative; height: 8px"><div style="position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: var(--hover)"></div><div style="position: absolute; height: 8px; left: 50%; width: 40.86021505376345%; background: var(--ok)"></div></div>
-          <span class="mono" style="font-size: 11px; text-align: right; color: var(--ok)">+20.4%</span>
+          <div style="position: relative; height: 8px"><div style="position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: var(--hover)"></div><div style="position: absolute; height: 8px; left: 50%; width: 0%; background: var(--muted)"></div></div>
+          <span class="mono" style="font-size: 11px; text-align: right; color: var(--muted)">0.0%</span>
         </div>
       
         <div style="display: grid; grid-template-columns: 36px 1fr 56px; align-items: center; gap: 8px; height: 20px">
           <span class="mono" style="font-size: 11px; color: var(--muted)">Apr</span>
-          <div style="position: relative; height: 8px"><div style="position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: var(--hover)"></div><div style="position: absolute; height: 8px; left: 33.33333333333333%; width: 16.666666666666675%; background: var(--bad)"></div></div>
-          <span class="mono" style="font-size: 11px; text-align: right; color: var(--bad)">-8.3%</span>
+          <div style="position: relative; height: 8px"><div style="position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: var(--hover)"></div><div style="position: absolute; height: 8px; left: 50%; width: 0%; background: var(--muted)"></div></div>
+          <span class="mono" style="font-size: 11px; text-align: right; color: var(--muted)">0.0%</span>
         </div>
       
         <div style="display: grid; grid-template-columns: 36px 1fr 56px; align-items: center; gap: 8px; height: 20px">
           <span class="mono" style="font-size: 11px; color: var(--muted)">May</span>
-          <div style="position: relative; height: 8px"><div style="position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: var(--hover)"></div><div style="position: absolute; height: 8px; left: 50%; width: 11.038961038961048%; background: var(--ok)"></div></div>
-          <span class="mono" style="font-size: 11px; text-align: right; color: var(--ok)">+5.5%</span>
+          <div style="position: relative; height: 8px"><div style="position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: var(--hover)"></div><div style="position: absolute; height: 8px; left: 50%; width: 0%; background: var(--muted)"></div></div>
+          <span class="mono" style="font-size: 11px; text-align: right; color: var(--muted)">0.0%</span>
         </div>
       
         <div style="display: grid; grid-template-columns: 36px 1fr 56px; align-items: center; gap: 8px; height: 20px">
           <span class="mono" style="font-size: 11px; color: var(--muted)">Jun</span>
-          <div style="position: relative; height: 8px"><div style="position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: var(--hover)"></div><div style="position: absolute; height: 8px; left: 32.769230769230774%; width: 17.230769230769226%; background: var(--bad)"></div></div>
-          <span class="mono" style="font-size: 11px; text-align: right; color: var(--bad)">-8.6%</span>
+          <div style="position: relative; height: 8px"><div style="position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: var(--hover)"></div><div style="position: absolute; height: 8px; left: 50%; width: 0%; background: var(--muted)"></div></div>
+          <span class="mono" style="font-size: 11px; text-align: right; color: var(--muted)">0.0%</span>
         </div>
       
         <div style="display: grid; grid-template-columns: 36px 1fr 56px; align-items: center; gap: 8px; height: 20px">
           <span class="mono" style="font-size: 11px; color: var(--muted)">Jul</span>
-          <div style="position: relative; height: 8px"><div style="position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: var(--hover)"></div><div style="position: absolute; height: 8px; left: 50%; width: 14.814814814814792%; background: var(--ok)"></div></div>
-          <span class="mono" style="font-size: 11px; text-align: right; color: var(--ok)">+7.4%</span>
+          <div style="position: relative; height: 8px"><div style="position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: var(--hover)"></div><div style="position: absolute; height: 8px; left: 50%; width: 0%; background: var(--muted)"></div></div>
+          <span class="mono" style="font-size: 11px; text-align: right; color: var(--muted)">0.0%</span>
         </div>
       
         <div style="display: grid; grid-template-columns: 36px 1fr 56px; align-items: center; gap: 8px; height: 20px">
           <span class="mono" style="font-size: 11px; color: var(--muted)">Aug</span>
-          <div style="position: relative; height: 8px"><div style="position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: var(--hover)"></div><div style="position: absolute; height: 8px; left: 50%; width: 21.943573667711604%; background: var(--ok)"></div></div>
-          <span class="mono" style="font-size: 11px; text-align: right; color: var(--ok)">+11.0%</span>
+          <div style="position: relative; height: 8px"><div style="position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: var(--hover)"></div><div style="position: absolute; height: 8px; left: 50%; width: 0%; background: var(--muted)"></div></div>
+          <span class="mono" style="font-size: 11px; text-align: right; color: var(--muted)">0.0%</span>
         </div>
       
         <div style="display: grid; grid-template-columns: 36px 1fr 56px; align-items: center; gap: 8px; height: 20px">
           <span class="mono" style="font-size: 11px; color: var(--muted)">Sep</span>
-          <div style="position: relative; height: 8px"><div style="position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: var(--hover)"></div><div style="position: absolute; height: 8px; left: 50%; width: 15.819209039548054%; background: var(--ok)"></div></div>
-          <span class="mono" style="font-size: 11px; text-align: right; color: var(--ok)">+7.9%</span>
+          <div style="position: relative; height: 8px"><div style="position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: var(--hover)"></div><div style="position: absolute; height: 8px; left: 50%; width: 0%; background: var(--muted)"></div></div>
+          <span class="mono" style="font-size: 11px; text-align: right; color: var(--muted)">0.0%</span>
         </div>
       
         <div style="display: grid; grid-template-columns: 36px 1fr 56px; align-items: center; gap: 8px; height: 20px">
           <span class="mono" style="font-size: 11px; color: var(--muted)">Oct</span>
-          <div style="position: relative; height: 8px"><div style="position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: var(--hover)"></div><div style="position: absolute; height: 8px; left: 50%; width: 45.02617801047117%; background: var(--ok)"></div></div>
-          <span class="mono" style="font-size: 11px; text-align: right; color: var(--ok)">+22.5%</span>
+          <div style="position: relative; height: 8px"><div style="position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: var(--hover)"></div><div style="position: absolute; height: 8px; left: 50%; width: 0%; background: var(--muted)"></div></div>
+          <span class="mono" style="font-size: 11px; text-align: right; color: var(--muted)">0.0%</span>
         </div>
       
         <div style="display: grid; grid-template-columns: 36px 1fr 56px; align-items: center; gap: 8px; height: 20px">
           <span class="mono" style="font-size: 11px; color: var(--muted)">Nov</span>
-          <div style="position: relative; height: 8px"><div style="position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: var(--hover)"></div><div style="position: absolute; height: 8px; left: 27.350427350427363%; width: 22.649572649572637%; background: var(--bad)"></div></div>
-          <span class="mono" style="font-size: 11px; text-align: right; color: var(--bad)">-11.3%</span>
+          <div style="position: relative; height: 8px"><div style="position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: var(--hover)"></div><div style="position: absolute; height: 8px; left: 50%; width: 0%; background: var(--muted)"></div></div>
+          <span class="mono" style="font-size: 11px; text-align: right; color: var(--muted)">0.0%</span>
         </div>
       
     </div>
@@ -359,14 +359,15 @@ a{color:inherit;text-decoration:none}a:hover{color:var(--ink)}
   <section class="card">
     <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px">
       <h2 class="disp" style="margin: 0; font-size: 18px">Sales growth: cumulative, year on year</h2>
-      <div style="display: flex; gap: 16px; font-size: 12px"><span style="color: var(--accent)">━ This year ₹407.9 L</span><span style="color: var(--muted)">┅ Last year ₹349.9 L</span><span class="mono" style="color: var(--ok)">+16.6%</span></div>
+      <div style="display: flex; gap: 16px; font-size: 12px"><span style="color: var(--accent)">━ This year ₹0.0 L</span><span style="color: var(--muted)">┅ Last year ₹0.0 L</span><span class="mono" style="color: var(--muted)">0.0%</span></div>
     </div>
-    <svg viewBox="0 0 1000 220" preserveAspectRatio="none" role="img" aria-label="Cumulative sales this year ended 16.6 percent above last year" style="width: 100%; height: 220px; margin-top: 16px; display: block">
+    <svg viewBox="0 0 1000 220" preserveAspectRatio="none" role="img" aria-label="Cumulative sales chart awaiting data" style="width: 100%; height: 220px; margin-top: 16px; display: block">
       <path d="M0 55H1000M0 110H1000M0 165H1000M0 219H1000" stroke="var(--subtle)" fill="none"></path>
-      <polyline points="0.0,204.7 90.9,192.0 181.8,179.6 272.7,164.8 363.6,150.9 454.5,136.6 545.5,123.0 636.4,108.7 727.3,93.4 818.2,77.0 909.1,56.8 1000.0,38.8" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"></polyline>
-      <polyline points="0.0,202.0 90.9,187.5 181.8,173.2 272.7,156.0 363.6,140.2 454.5,123.6 545.5,108.3 636.4,92.0 727.3,73.9 818.2,54.3 909.1,30.3 1000.0,9.1" fill="none" stroke="var(--accent)" stroke-width="3" vector-effect="non-scaling-stroke"></polyline>
+      <polyline points="0,217 1000,217" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"></polyline>
+      <polyline points="0,217 1000,217" fill="none" stroke="var(--line)" stroke-width="2" vector-effect="non-scaling-stroke"></polyline>
+      <text x="500" y="114" fill="var(--muted)" font-size="13" font-family="JetBrains Mono, monospace" text-anchor="middle">Awaiting sales data</text>
     </svg>
-    <div class="mono" style="display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); margin-top: 8px"><span>Dec 25</span><span>Mar 26</span><span>Jun 26</span><span>Sep 26</span><span>Nov 26</span></div>
+    <div class="mono" style="display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); margin-top: 8px"><span>Dec</span><span>Mar</span><span>Jun</span><span>Sep</span><span>Nov</span></div>
   </section>
 
   <section class="split">
@@ -377,17 +378,7 @@ a{color:inherit;text-decoration:none}a:hover{color:var(--ink)}
         <table style="width: 100%; min-width: 520px; border-collapse: collapse">
           <thead><tr style="color: var(--muted); font-size: 12px; text-align: right"><th style="text-align: left; padding: 8px; font-weight: 500">Category</th><th style="padding: 8px; font-weight: 500">COGS</th><th style="padding: 8px; font-weight: 500">Avg stock</th><th style="padding: 8px; font-weight: 500">Ratio</th><th style="padding: 8px; font-weight: 500">Days</th></tr></thead>
           <tbody>
-            
-              <tr class="row" style="border-top: 1px solid var(--line); text-align: right"><td style="text-align: left; padding: 12px 8px">Staples &amp; grains</td><td class="mono" style="padding: 8px">₹140 L</td><td class="mono" style="padding: 8px">₹12.5 L</td><td class="mono" style="padding: 8px">11.2×</td><td class="mono" style="padding: 8px; color: var(--ink)">33</td></tr>
-            
-              <tr class="row" style="border-top: 1px solid var(--line); text-align: right"><td style="text-align: left; padding: 12px 8px">Edible oils</td><td class="mono" style="padding: 8px">₹78 L</td><td class="mono" style="padding: 8px">₹8.2 L</td><td class="mono" style="padding: 8px">9.5×</td><td class="mono" style="padding: 8px; color: var(--ink)">38</td></tr>
-            
-              <tr class="row" style="border-top: 1px solid var(--line); text-align: right"><td style="text-align: left; padding: 12px 8px">Beverages</td><td class="mono" style="padding: 8px">₹46 L</td><td class="mono" style="padding: 8px">₹6.6 L</td><td class="mono" style="padding: 8px">7.0×</td><td class="mono" style="padding: 8px; color: var(--ink)">52</td></tr>
-            
-              <tr class="row" style="border-top: 1px solid var(--line); text-align: right"><td style="text-align: left; padding: 12px 8px">Snacks</td><td class="mono" style="padding: 8px">₹41 L</td><td class="mono" style="padding: 8px">₹6 L</td><td class="mono" style="padding: 8px">6.8×</td><td class="mono" style="padding: 8px; color: var(--ink)">53</td></tr>
-            
-              <tr class="row" style="border-top: 1px solid var(--line); text-align: right"><td style="text-align: left; padding: 12px 8px">Personal care</td><td class="mono" style="padding: 8px">₹29.5 L</td><td class="mono" style="padding: 8px">₹8.5 L</td><td class="mono" style="padding: 8px">3.5×</td><td class="mono" style="padding: 8px; color: var(--bad)">105</td></tr>
-            
+            <tr style="border-top: 1px solid var(--line)"><td colspan="5" style="padding: 28px 8px; text-align: center; color: var(--muted)">No category turnover data recorded yet.</td></tr>
           </tbody>
         </table>
       </div>
@@ -395,13 +386,13 @@ a{color:inherit;text-decoration:none}a:hover{color:var(--ink)}
     <div style="display: flex; flex-direction: column; gap: 16px">
       <div class="card">
         <div style="color: var(--muted); font-size: 12px">Inventory turnover ratio</div>
-        <div class="mono" style="font-size: 44px; font-weight: 600; color: var(--accent)">8.0×</div>
-        <div class="mono" style="font-size: 12px; color: var(--muted)">COGS ₹334.5 L ÷ avg stock ₹41.8 L</div>
+        <div class="mono" style="font-size: 44px; font-weight: 600; color: var(--muted)">0.0×</div>
+        <div class="mono" style="font-size: 12px; color: var(--muted)">COGS ₹0 ÷ avg stock ₹0</div>
       </div>
       <div class="card">
         <div style="color: var(--muted); font-size: 12px">Inventory turnover days</div>
-        <div class="mono" style="font-size: 44px; font-weight: 600">45.6</div>
-        <div class="mono" style="font-size: 12px; color: var(--muted)">365 ÷ 8.0 · lower is faster</div>
+        <div class="mono" style="font-size: 44px; font-weight: 600; color: var(--muted)">—</div>
+        <div class="mono" style="font-size: 12px; color: var(--muted)">365 ÷ ratio · lower is faster</div>
       </div>
     </div>
   </section>
@@ -425,47 +416,27 @@ a{color:inherit;text-decoration:none}a:hover{color:var(--ink)}
     <div style="overflow-x: auto">
       <table style="width: 100%; min-width: 860px; border-collapse: collapse" id="stock">
         <thead><tr style="color: var(--muted); font-size: 12px; text-align: right"><th style="text-align: left; padding: 8px; font-weight: 500">Product</th><th style="text-align: left; padding: 8px; font-weight: 500">SKU</th><th style="padding: 8px; font-weight: 500">In stock</th><th style="padding: 8px; font-weight: 500">Reorder at</th><th style="padding: 8px; font-weight: 500">Sold (30d)</th><th style="padding: 8px; font-weight: 500">Days of cover</th><th style="padding: 8px; font-weight: 500">Stock value</th><th style="padding: 8px; font-weight: 500">Status</th></tr></thead>
-        <tbody>
-          
-            <tr class="row" style="border-top: 1px solid var(--line); text-align: right"><td style="text-align: left; padding: 12px 8px">Basmati Rice 25kg</td><td class="mono" style="text-align: left; padding: 8px; color: var(--muted); font-size: 12px">STP-1001</td><td class="mono" style="padding: 8px">184</td><td class="mono" style="padding: 8px; color: var(--muted)">60</td><td class="mono" style="padding: 8px">210</td><td class="mono" style="padding: 8px">26d</td><td class="mono" style="padding: 8px">₹3,40,400</td><td style="padding: 8px"><span class="mono" style="font-size: 11px; padding: 2px 8px; border-radius: 4px; color: var(--ok); background: var(--okbg)">Healthy</span></td></tr>
-          
-            <tr class="row" style="border-top: 1px solid var(--line); text-align: right"><td style="text-align: left; padding: 12px 8px">Wheat Flour 10kg</td><td class="mono" style="text-align: left; padding: 8px; color: var(--muted); font-size: 12px">STP-1002</td><td class="mono" style="padding: 8px">42</td><td class="mono" style="padding: 8px; color: var(--muted)">80</td><td class="mono" style="padding: 8px">390</td><td class="mono" style="padding: 8px">3d</td><td class="mono" style="padding: 8px">₹15,120</td><td style="padding: 8px"><span class="mono" style="font-size: 11px; padding: 2px 8px; border-radius: 4px; color: var(--bad); background: var(--badbg)">Low</span></td></tr>
-          
-            <tr class="row" style="border-top: 1px solid var(--line); text-align: right"><td style="text-align: left; padding: 12px 8px">Toor Dal 30kg</td><td class="mono" style="text-align: left; padding: 8px; color: var(--muted); font-size: 12px">STP-1005</td><td class="mono" style="padding: 8px">96</td><td class="mono" style="padding: 8px; color: var(--muted)">40</td><td class="mono" style="padding: 8px">88</td><td class="mono" style="padding: 8px">33d</td><td class="mono" style="padding: 8px">₹3,45,600</td><td style="padding: 8px"><span class="mono" style="font-size: 11px; padding: 2px 8px; border-radius: 4px; color: var(--ok); background: var(--okbg)">Healthy</span></td></tr>
-          
-            <tr class="row" style="border-top: 1px solid var(--line); text-align: right"><td style="text-align: left; padding: 12px 8px">Sunflower Oil 15L</td><td class="mono" style="text-align: left; padding: 8px; color: var(--muted); font-size: 12px">OIL-2001</td><td class="mono" style="padding: 8px">28</td><td class="mono" style="padding: 8px; color: var(--muted)">35</td><td class="mono" style="padding: 8px">124</td><td class="mono" style="padding: 8px">7d</td><td class="mono" style="padding: 8px">₹48,160</td><td style="padding: 8px"><span class="mono" style="font-size: 11px; padding: 2px 8px; border-radius: 4px; color: var(--bad); background: var(--badbg)">Low</span></td></tr>
-          
-            <tr class="row" style="border-top: 1px solid var(--line); text-align: right"><td style="text-align: left; padding: 12px 8px">Mustard Oil 1L (12)</td><td class="mono" style="text-align: left; padding: 8px; color: var(--muted); font-size: 12px">OIL-2004</td><td class="mono" style="padding: 8px">140</td><td class="mono" style="padding: 8px; color: var(--muted)">50</td><td class="mono" style="padding: 8px">132</td><td class="mono" style="padding: 8px">32d</td><td class="mono" style="padding: 8px">₹2,18,400</td><td style="padding: 8px"><span class="mono" style="font-size: 11px; padding: 2px 8px; border-radius: 4px; color: var(--ok); background: var(--okbg)">Healthy</span></td></tr>
-          
-            <tr class="row" style="border-top: 1px solid var(--line); text-align: right"><td style="text-align: left; padding: 12px 8px">Tea 1kg</td><td class="mono" style="text-align: left; padding: 8px; color: var(--muted); font-size: 12px">BEV-3002</td><td class="mono" style="padding: 8px">215</td><td class="mono" style="padding: 8px; color: var(--muted)">70</td><td class="mono" style="padding: 8px">180</td><td class="mono" style="padding: 8px">36d</td><td class="mono" style="padding: 8px">₹83,850</td><td style="padding: 8px"><span class="mono" style="font-size: 11px; padding: 2px 8px; border-radius: 4px; color: var(--ok); background: var(--okbg)">Healthy</span></td></tr>
-          
-            <tr class="row" style="border-top: 1px solid var(--line); text-align: right"><td style="text-align: left; padding: 12px 8px">Soft Drink 750ml (24)</td><td class="mono" style="text-align: left; padding: 8px; color: var(--muted); font-size: 12px">BEV-3007</td><td class="mono" style="padding: 8px">0</td><td class="mono" style="padding: 8px; color: var(--muted)">30</td><td class="mono" style="padding: 8px">96</td><td class="mono" style="padding: 8px">0d</td><td class="mono" style="padding: 8px">₹0</td><td style="padding: 8px"><span class="mono" style="font-size: 11px; padding: 2px 8px; border-radius: 4px; color: var(--bad); background: var(--badbg)">Out</span></td></tr>
-          
-            <tr class="row" style="border-top: 1px solid var(--line); text-align: right"><td style="text-align: left; padding: 12px 8px">Biscuits Carton</td><td class="mono" style="text-align: left; padding: 8px; color: var(--muted); font-size: 12px">SNK-4001</td><td class="mono" style="padding: 8px">320</td><td class="mono" style="padding: 8px; color: var(--muted)">100</td><td class="mono" style="padding: 8px">410</td><td class="mono" style="padding: 8px">23d</td><td class="mono" style="padding: 8px">₹1,53,600</td><td style="padding: 8px"><span class="mono" style="font-size: 11px; padding: 2px 8px; border-radius: 4px; color: var(--ok); background: var(--okbg)">Healthy</span></td></tr>
-          
-            <tr class="row" style="border-top: 1px solid var(--line); text-align: right"><td style="text-align: left; padding: 12px 8px">Bath Soap (72)</td><td class="mono" style="text-align: left; padding: 8px; color: var(--muted); font-size: 12px">PC-5003</td><td class="mono" style="padding: 8px">118</td><td class="mono" style="padding: 8px; color: var(--muted)">30</td><td class="mono" style="padding: 8px">34</td><td class="mono" style="padding: 8px">104d</td><td class="mono" style="padding: 8px">₹1,94,700</td><td style="padding: 8px"><span class="mono" style="font-size: 11px; padding: 2px 8px; border-radius: 4px; color: var(--muted); background: var(--elev)">Slow</span></td></tr>
-          
-            <tr class="row" style="border-top: 1px solid var(--line); text-align: right"><td style="text-align: left; padding: 12px 8px">Shampoo Sachets (Box)</td><td class="mono" style="text-align: left; padding: 8px; color: var(--muted); font-size: 12px">PC-5009</td><td class="mono" style="padding: 8px">260</td><td class="mono" style="padding: 8px; color: var(--muted)">40</td><td class="mono" style="padding: 8px">52</td><td class="mono" style="padding: 8px">150d</td><td class="mono" style="padding: 8px">₹1,40,400</td><td style="padding: 8px"><span class="mono" style="font-size: 11px; padding: 2px 8px; border-radius: 4px; color: var(--muted); background: var(--elev)">Slow</span></td></tr>
-          
-        </tbody>
+        <tbody></tbody>
       </table>
     </div>
-    <div id="empty" hidden=""><div style="padding: 24px; text-align: center; color: var(--muted)">No products match.</div></div>
+    <div id="empty"><div style="padding: 24px; text-align: center; color: var(--muted)">No products recorded yet.</div></div>
   </section>
 
   <section class="g3">
     <div class="card">
       <h2 class="disp" style="margin: 0 0 12px; font-size: 18px">Top sellers (30d, at cost)</h2>
-      <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line)"><span>Basmati Rice 25kg</span><span class="mono">₹3,88,500</span></div><div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line)"><span>Toor Dal 30kg</span><span class="mono">₹3,16,800</span></div><div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line)"><span>Sunflower Oil 15L</span><span class="mono">₹2,13,280</span></div><div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line)"><span>Mustard Oil 1L (12)</span><span class="mono">₹2,05,920</span></div><div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line)"><span>Biscuits Carton</span><span class="mono">₹1,96,800</span></div>
+      <div style="padding: 18px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px">No sales recorded in the last 30 days.</div>
     </div>
     <div class="card">
       <h2 class="disp" style="margin: 0 0 12px; font-size: 18px">Reorder now</h2>
-      <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line)"><span>Wheat Flour 10kg</span><span class="mono" style="color: var(--bad); white-space: nowrap">42 / 80</span></div><div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line)"><span>Sunflower Oil 15L</span><span class="mono" style="color: var(--bad); white-space: nowrap">28 / 35</span></div><div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line)"><span>Soft Drink 750ml (24)</span><span class="mono" style="color: var(--bad); white-space: nowrap">0 / 30</span></div>
+      <div style="padding: 18px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px">No items currently below reorder level.</div>
     </div>
     <div class="card">
       <h2 class="disp" style="margin: 0 0 12px; font-size: 18px">Credit outstanding</h2>
-      <div class="mono" style="font-size: 28px; font-weight: 600; margin-bottom: 12px">₹6,84,500</div>
-      <div style="display: flex; justify-content: space-between; padding: 10px 0; border-top: 1px solid var(--line)"><span>0–30 days</span><span class="mono" style="color: var(--ink)">₹4,12,300</span></div><div style="display: flex; justify-content: space-between; padding: 10px 0; border-top: 1px solid var(--line)"><span>31–60 days</span><span class="mono" style="color: var(--ink)">₹1,86,200</span></div><div style="display: flex; justify-content: space-between; padding: 10px 0; border-top: 1px solid var(--line)"><span>Over 60 days</span><span class="mono" style="color: var(--bad)">₹86,000</span></div>
+      <div class="mono" style="font-size: 28px; font-weight: 600; margin-bottom: 12px">₹0</div>
+      <div style="display: flex; justify-content: space-between; padding: 10px 0; border-top: 1px solid var(--line)"><span>0–30 days</span><span class="mono" style="color: var(--muted)">₹0</span></div>
+      <div style="display: flex; justify-content: space-between; padding: 10px 0; border-top: 1px solid var(--line)"><span>31–60 days</span><span class="mono" style="color: var(--muted)">₹0</span></div>
+      <div style="display: flex; justify-content: space-between; padding: 10px 0; border-top: 1px solid var(--line)"><span>Over 60 days</span><span class="mono" style="color: var(--muted)">₹0</span></div>
     </div>
   </section>
 </main>
@@ -485,9 +456,10 @@ if(user){$('profile-name').textContent=user;$('profile-initials').textContent=us
 if(biz)$('profile-role').textContent=biz;
 $('logout-btn').onclick=async()=>{['dukaanhub-token','dukaanhub-business','dukaanhub-user'].forEach(store.del);try{await fetch('/api/auth/logout',{method:'POST'})}catch(e){}location.href='login.html'};
 document.querySelectorAll('.card').forEach(c=>c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}));
+if($('analytics-date'))$('analytics-date').textContent=new Date().toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'})+' · awaiting live data';
 let filter='All';
 const rows=[...$('stock').tBodies[0].rows];
-function apply(){const q=$('q').value.toLowerCase();let n=0;rows.forEach(r=>{const s=r.cells[7].textContent.trim();const ok=(r.cells[0].textContent+' '+r.cells[1].textContent).toLowerCase().includes(q)&&(filter==='All'||(filter==='Low / out'?s==='Low'||s==='Out':s===filter));r.hidden=!ok;if(ok)n++});$('empty').hidden=n>0}
+function apply(){const q=$('q').value.toLowerCase();let n=0;rows.forEach(r=>{const s=r.cells[7].textContent.trim();const ok=(r.cells[0].textContent+' '+r.cells[1].textContent).toLowerCase().includes(q)&&(filter==='All'||(filter==='Low / out'?s==='Low'||s==='Out':s===filter));r.hidden=!ok;if(ok)n++});$('empty').hidden=n>0;$('empty').firstElementChild.textContent=rows.length?'No products match.':'No products recorded yet.'}
 $('q').oninput=apply;
 document.querySelectorAll('.flt').forEach(b=>b.onclick=()=>{filter=b.textContent.trim();document.querySelectorAll('.flt').forEach(x=>{const on=x===b;x.setAttribute('aria-pressed',on);x.style.background=on?'var(--accent)':'transparent';x.style.color=on?'var(--onaccent)':'var(--muted)'});apply()});
 $('export-btn').onclick=()=>{const csv=[...$('stock').rows].filter(r=>!r.hidden).map(r=>[...r.cells].map(c=>'"'+c.textContent.trim().replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='dukaanhub-stock.csv';a.click();URL.revokeObjectURL(a.href)};
