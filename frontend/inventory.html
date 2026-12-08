@@ -811,7 +811,7 @@
       const p = find(sel) || S.products[0];
       d.innerHTML = `<select class="field col-span-6">${skuOptions(p.sku)}</select>
     <input class="field mono col-span-2" type="number" min="1" placeholder="Qty" required>
-    <input class="field mono col-span-3" type="number" min="0" step="0.01" placeholder="Cost ₹" value="${p.cost}">
+    <input class="field mono col-span-3" type="number" min="0" step="0.01" placeholder="Cost ₹" value="${product.cost}">
     <button type="button" class="btn-ghost col-span-1 justify-center" title="Remove">✕</button>`;
       d.querySelector('select').addEventListener('change', e => { d.children[2].value = find(e.target.value).cost; total() });
       d.querySelector('button').addEventListener('click', () => { if ($('#r-lines').children.length > 1) { d.remove(); total() } });
