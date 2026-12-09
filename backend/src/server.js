@@ -35,6 +35,14 @@ app.get(['/catalogue', '/catalogue.html'], (req, res) => {
   res.sendFile(path.join(frontendDir, 'catalogue.html'));
 });
 
+app.get(['/billing', '/billingPage.html'], (req, res) => {
+  res.sendFile(path.join(frontendDir, 'billingPage.html'));
+});
+
+app.get(['/inventory', '/inventory.html'], (req, res) => {
+  res.sendFile(path.join(frontendDir, 'inventory.html'));
+});
+
 app.get(['/login', '/login.html'], (req, res) => {
   res.sendFile(path.join(frontendDir, 'login.html'));
 });

@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytics · DukaanHub</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{color:var(--ink)}
+.dh{--bg:#0A0A0A;--surface:#141414;--elev:#181818;--line:#2A2A2A;--subtle:#1F1F1F;--hover:#383838;--ink:#F5F5F5;--muted:#8A8A8A;--accent:#C8FF00;--onaccent:#0A0A0A;--ok:#52C41A;--bad:#FF6668;--okbg:rgba(82,196,26,.12);--badbg:rgba(255,77,79,.12);--head:rgba(10,10,10,.9);--glow:rgba(200,255,0,.07)}
+.dh.light{--bg:#FFFFFF;--surface:#F8F9FA;--elev:#FFFFFF;--line:#E5E7EB;--subtle:#EEF0F3;--hover:#D1D5DB;--ink:#0F172A;--muted:#5B6980;--accent:#0F172A;--onaccent:#FFFFFF;--ok:#2F7A0E;--bad:#C81E1E;--head:rgba(255,255,255,.9);--glow:rgba(15,23,42,.05)}
+.card{background:radial-gradient(320px circle at var(--mx,-400px) var(--my,-400px),var(--glow),transparent 70%),var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}
+.card:hover{border-color:var(--hover)}
+.mono{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+.disp{font-family:'Space Grotesk',sans-serif;letter-spacing:-.03em}
+.row:hover{background:var(--elev)}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.split{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.nav{display:flex;gap:6px}
+.menu{display:none}
+@media (max-width:1100px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.split,.g3{grid-template-columns:minmax(0,1fr)}.nav,.who{display:none}.menu{display:inline-flex}}
+@media (max-width:560px){.g4{grid-template-columns:minmax(0,1fr)}.brand,.out{display:none}}
+[hidden]{display:none!important}html,body{background:#0A0A0A}html.light,html.light body{background:#fff}</style>
+</head>
+<body>
+<div class="dh" style="background: var(--bg); color: var(--ink); font-family: Geist, system-ui, sans-serif; letter-spacing: -0.01em; font-size: 14px" id="app">
+
+<header style="position: sticky; top: 0; z-index: 50; background: var(--head); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line)">
+  <div style="height: 80px; padding: 0 clamp(16px, 3vw, 40px); display: flex; align-items: center; justify-content: space-between; gap: 16px">
+    <div style="display: flex; align-items: center; gap: 28px">
+      <a href="mainDashboard.html" style="display: flex; align-items: center; gap: 14px">
+        <span class="mono" style="width: 40px; height: 40px; border-radius: 12px; background: #C8FF00; color: #0A0A0A; font-weight: 600; display: flex; align-items: center; justify-content: center">DH</span>
+        <span class="disp brand" style="font-size: 18px; font-weight: 700">DukaanHub</span>
+      </a>
+      <nav class="nav" aria-label="Main Navigation">
+        
+          <a href="mainDashboard.html" style="padding: 10px 16px; border-radius: 12px; font-weight: 500; border: 1px solid transparent; background: transparent; color: var(--muted); box-shadow: none">Dashboard</a>
+        
+          <a href="catalogue.html" style="padding: 10px 16px; border-radius: 12px; font-weight: 500; border: 1px solid transparent; background: transparent; color: var(--muted); box-shadow: none">Catalogue</a>
+        
+          <a href="billingPage.html" style="padding: 10px 16px; border-radius: 12px; font-weight: 500; border: 1px solid transparent; background: transparent; color: var(--muted); box-shadow: none">Billing</a>
+        
+          <a href="inventory.html" style="padding: 10px 16px; border-radius: 12px; font-weight: 500; border: 1px solid transparent; background: transparent; color: var(--muted); box-shadow: none">Inventory</a>
+        
+          <a href="analytics.html" style="padding: 10px 16px; border-radius: 12px; font-weight: 500; border: 1px solid var(--line); background: var(--elev); color: var(--ink); box-shadow: inset 0 -2px 0 0 var(--accent)">Analytics</a>
+        
+      </nav>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px">
+      <button type="button" role="switch" aria-checked="false" aria-label="Light mode" style="width: 52px; height: 28px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); position: relative; cursor: pointer; padding: 0" id="theme-btn">
+        <span style="position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 999px; background: #C8FF00; transition: left .3s" id="knob"></span>
+      </button>
+      <span class="mono" style="width: 40px; height: 40px; border-radius: 999px; background: var(--elev); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600" id="profile-initials">--</span>
+      <span class="who"><span style="display: block; font-weight: 600" id="profile-name">Guest User</span><span class="mono" style="font-size: 12px; color: var(--muted)" id="profile-role">Store Owner</span></span>
+      <button type="button" class="out" style="font: inherit; font-size: 12px; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer" id="logout-btn">Logout</button>
+      <button type="button" class="menu" aria-label="Toggle navigation" aria-expanded="false" style="width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--ink)" id="mobile-menu-btn"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
+    </div>
+  </div>
+  <div id="menuOpen" hidden="">
+    <div style="border-top: 1px solid var(--line); background: var(--bg); padding: 12px 16px; display: flex; flex-direction: column; gap: 4px">
+      <a href="mainDashboard.html" style="padding: 12px; border-radius: 8px; color: var(--muted); background: transparent">Dashboard</a><a href="catalogue.html" style="padding: 12px; border-radius: 8px; color: var(--muted); background: transparent">Catalogue</a><a href="billingPage.html" style="padding: 12px; border-radius: 8px; color: var(--muted); background: transparent">Billing</a><a href="inventory.html" style="padding: 12px; border-radius: 8px; color: var(--muted); background: transparent">Inventory</a><a href="analytics.html" style="padding: 12px; border-radius: 8px; color: var(--ink); background: var(--elev)">Analytics</a>
+    </div>
+  </div>
+</header>
+
+<main id="top" style="max-width: 1360px; margin: 0 auto; padding: 32px clamp(16px, 3vw, 40px) 56px; display: flex; flex-direction: column; gap: 16px">
+
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 8px">
+    <div>
+      <h1 class="disp" style="margin: 0; font-size: 36px; letter-spacing: -0.035em">Analytics</h1>
+      <div id="analytics-date" class="mono" style="color: var(--muted); font-size: 12px; margin-top: 6px">— · awaiting live data</div>
+    </div>
+    <button type="button" style="font: inherit; font-weight: 600; font-size: 12px; padding: 12px 16px; border: 0; border-radius: 2px; background: var(--accent); color: var(--onaccent); cursor: pointer" id="export-btn">Export CSV</button>
+  </div>
+
+  <section id="kpi-grid" class="g4" aria-label="Today's sales summary">
+    
+      <div class="card">
+        <div style="color: var(--muted); font-size: 12px">Today's sales</div>
+        <div id="kpi-today-sales" class="mono" style="font-size: 28px; font-weight: 600; margin: 8px 0">₹0</div>
+        <span id="kpi-today-sales-delta" class="mono" style="font-size: 11px; padding: 2px 8px; border-radius: 4px; color: var(--muted); background: var(--elev)">0.0%</span>
+        <span style="font-size: 12px; color: var(--muted); margin-left: 6px">vs yesterday</span>
+      </div>
+    
+      <div class="card">
+        <div style="color: var(--muted); font-size: 12px">Invoices</div>
+        <div id="kpi-today-invoices" class="mono" style="font-size: 28px; font-weight: 600; margin: 8px 0">0</div>
+        <span id="kpi-today-invoices-delta" class="mono" style="font-size: 11px; padding: 2px 8px; border-radius: 4px; color: var(--muted); background: var(--elev)">0</span>
+        <span style="font-size: 12px; color: var(--muted); margin-left: 6px">vs yesterday</span>
+      </div>
+    
+      <div class="card">
+        <div style="color: var(--muted); font-size: 12px">Average bill</div>
+        <div id="kpi-avg-bill" class="mono" style="font-size: 28px; font-weight: 600; margin: 8px 0">₹0</div>
+        <span id="kpi-avg-bill-delta" class="mono" style="font-size: 11px; padding: 2px 8px; border-radius: 4px; color: var(--muted); background: var(--elev)">0.0%</span>
+        <span style="font-size: 12px; color: var(--muted); margin-left: 6px">vs yesterday</span>
+      </div>
+    
+      <div class="card">
+        <div id="kpi-gross-profit-label" style="color: var(--muted); font-size: 12px">Gross profit</div>
+        <div id="kpi-gross-profit" class="mono" style="font-size: 28px; font-weight: 600; margin: 8px 0">₹0</div>
+        <span id="kpi-gross-profit-delta" class="mono" style="font-size: 11px; padding: 2px 8px; border-radius: 4px; color: var(--muted); background: var(--elev)">0.0%</span>
+        <span style="font-size: 12px; color: var(--muted); margin-left: 6px">vs yesterday</span>
+      </div>
+    
+  </section>
+
+  <section class="split">
+    <div class="card">
+      <h2 class="disp" style="margin: 0; font-size: 18px">Today by hour</h2>
+      <div id="hourly-peak" style="color: var(--muted); font-size: 12px; margin-top: 4px">Peak — · <span class="mono">₹0</span></div>
+      <div id="hourly-bars" style="display: flex; align-items: flex-end; gap: 8px; height: 200px; margin-top: 20px"></div>
+    </div>
+    <div class="card">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 16px">
+        <h2 class="disp" style="margin: 0; font-size: 18px">Payment mix</h2>
+        <span id="payment-mix-scope" class="mono" style="font-size: 11px; color: var(--muted)">Today</span>
+      </div>
+      <div id="payment-mix-list"></div>
+    </div>
+  </section>
+
+  <section class="split">
+    <div class="card">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px">
+        <h2 class="disp" style="margin: 0; font-size: 18px">Sales per month</h2>
+        <div style="font-size: 12px; color: var(--muted)">Last 12 months · total <span id="monthly-total-label" class="mono" style="color: var(--ink)">₹0</span></div>
+      </div>
+      <div id="monthly-bars" style="display: flex; align-items: flex-end; gap: 8px; height: 240px; margin-top: 20px"></div>
+    </div>
+    <div class="card">
+      <h2 class="disp" style="margin: 0 0 4px; font-size: 18px">Month-on-month growth</h2>
+      <div style="font-size: 12px; color: var(--muted); margin-bottom: 12px">Change from previous month</div>
+      <div id="mom-growth-list"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px">
+      <h2 class="disp" style="margin: 0; font-size: 18px">Sales growth: cumulative, year on year</h2>
+      <div id="yoy-legend" style="display: flex; gap: 16px; font-size: 12px"><span style="color: var(--accent)">━ This year ₹0</span><span style="color: var(--muted)">┅ Last year ₹0</span><span class="mono" style="color: var(--muted)">0.0%</span></div>
+    </div>
+    <svg id="yoy-svg" viewBox="0 0 1000 220" preserveAspectRatio="none" role="img" aria-label="Cumulative sales chart" style="width: 100%; height: 220px; margin-top: 16px; display: block">
+      <path d="M0 55H1000M0 110H1000M0 165H1000M0 219H1000" stroke="var(--subtle)" fill="none"></path>
+      <polyline id="yoy-last-line" points="0,217 1000,217" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"></polyline>
+      <polyline id="yoy-this-line" points="0,217 1000,217" fill="none" stroke="var(--line)" stroke-width="2" vector-effect="non-scaling-stroke"></polyline>
+      <text id="yoy-empty-text" x="500" y="114" fill="var(--muted)" font-size="13" font-family="JetBrains Mono, monospace" text-anchor="middle">Awaiting sales data</text>
+    </svg>
+    <div id="yoy-xlabels" class="mono" style="display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); margin-top: 8px"><span>Dec</span><span>Mar</span><span>Jun</span><span>Sep</span><span>Nov</span></div>
+  </section>
+
+  <section class="split">
+    <div class="card">
+      <h2 class="disp" style="margin: 0 0 4px; font-size: 18px">Inventory turnover by vendor</h2>
+      <div style="font-size: 12px; color: var(--muted); margin-bottom: 12px">Last 12 months, at wholesale cost</div>
+      <div style="overflow-x: auto">
+        <table style="width: 100%; min-width: 520px; border-collapse: collapse">
+          <thead><tr style="color: var(--muted); font-size: 12px; text-align: right"><th style="text-align: left; padding: 8px; font-weight: 500">Vendor</th><th style="padding: 8px; font-weight: 500">COGS</th><th style="padding: 8px; font-weight: 500">Stock value</th><th style="padding: 8px; font-weight: 500">Ratio</th><th style="padding: 8px; font-weight: 500">Days</th></tr></thead>
+          <tbody id="turnover-tbody">
+            <tr style="border-top: 1px solid var(--line)"><td colspan="5" style="padding: 28px 8px; text-align: center; color: var(--muted)">No turnover data recorded yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 16px">
+      <div class="card">
+        <div style="color: var(--muted); font-size: 12px">Inventory turnover ratio</div>
+        <div id="turnover-ratio" class="mono" style="font-size: 44px; font-weight: 600; color: var(--muted)">0.0×</div>
+        <div id="turnover-ratio-sub" class="mono" style="font-size: 12px; color: var(--muted)">COGS ₹0 ÷ stock value ₹0</div>
+      </div>
+      <div class="card">
+        <div style="color: var(--muted); font-size: 12px">Inventory turnover days</div>
+        <div id="turnover-days" class="mono" style="font-size: 44px; font-weight: 600; color: var(--muted)">—</div>
+        <div class="mono" style="font-size: 12px; color: var(--muted)">365 ÷ ratio · lower is faster</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-bottom: 12px">
+      <h2 class="disp" style="margin: 0; font-size: 18px">Stock of each product</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <input type="search" aria-label="Search product or SKU" placeholder="Search product or SKU" style="font: inherit; height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink)" id="q">
+        
+          <button type="button" aria-pressed="true" style="font: inherit; font-size: 12px; min-height: 44px; padding: 0 14px; border-radius: 999px; cursor: pointer; border: 1px solid var(--line); background: var(--accent); color: var(--onaccent)" class="flt">All</button>
+        
+          <button type="button" aria-pressed="false" style="font: inherit; font-size: 12px; min-height: 44px; padding: 0 14px; border-radius: 999px; cursor: pointer; border: 1px solid var(--line); background: transparent; color: var(--muted)" class="flt">Low / out</button>
+        
+          <button type="button" aria-pressed="false" style="font: inherit; font-size: 12px; min-height: 44px; padding: 0 14px; border-radius: 999px; cursor: pointer; border: 1px solid var(--line); background: transparent; color: var(--muted)" class="flt">Slow</button>
+        
+          <button type="button" aria-pressed="false" style="font: inherit; font-size: 12px; min-height: 44px; padding: 0 14px; border-radius: 999px; cursor: pointer; border: 1px solid var(--line); background: transparent; color: var(--muted)" class="flt">Healthy</button>
+        
+      </div>
+    </div>
+    <div style="overflow-x: auto">
+      <table style="width: 100%; min-width: 860px; border-collapse: collapse" id="stock">
+        <thead><tr style="color: var(--muted); font-size: 12px; text-align: right"><th style="text-align: left; padding: 8px; font-weight: 500">Product</th><th style="text-align: left; padding: 8px; font-weight: 500">SKU</th><th style="padding: 8px; font-weight: 500">In stock</th><th style="padding: 8px; font-weight: 500">Reorder at</th><th style="padding: 8px; font-weight: 500">Sold (30d)</th><th style="padding: 8px; font-weight: 500">Days of cover</th><th style="padding: 8px; font-weight: 500">Stock value</th><th style="padding: 8px; font-weight: 500">Status</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div id="empty"><div style="padding: 24px; text-align: center; color: var(--muted)">No products recorded yet.</div></div>
+  </section>
+
+  <section class="g3">
+    <div class="card">
+      <h2 class="disp" style="margin: 0 0 12px; font-size: 18px">Top sellers (30d, at cost)</h2>
+      <div id="top-sellers-body" style="padding: 18px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px">No sales recorded in the last 30 days.</div>
+    </div>
+    <div class="card">
+      <h2 class="disp" style="margin: 0 0 12px; font-size: 18px">Reorder now</h2>
+      <div id="reorder-now-body" style="padding: 18px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px">No items currently below reorder level.</div>
+    </div>
+    <div class="card">
+      <h2 class="disp" style="margin: 0 0 12px; font-size: 18px">Credit outstanding</h2>
+      <div id="credit-total" class="mono" style="font-size: 28px; font-weight: 600; margin-bottom: 12px">₹0</div>
+      <div style="display: flex; justify-content: space-between; padding: 10px 0; border-top: 1px solid var(--line)"><span>0–30 days</span><span id="credit-0-30" class="mono" style="color: var(--muted)">₹0</span></div>
+      <div style="display: flex; justify-content: space-between; padding: 10px 0; border-top: 1px solid var(--line)"><span>31–60 days</span><span id="credit-31-60" class="mono" style="color: var(--muted)">₹0</span></div>
+      <div style="display: flex; justify-content: space-between; padding: 10px 0; border-top: 1px solid var(--line)"><span>Over 60 days</span><span id="credit-60-plus" class="mono" style="color: var(--muted)">₹0</span></div>
+    </div>
+  </section>
+</main>
+</div>
+<script>
+const $=id=>document.getElementById(id), app=$('app');
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+function theme(light){app.classList.toggle('light',light);document.documentElement.classList.toggle('light',light);document.documentElement.classList.toggle('dark',!light);$('theme-btn').setAttribute('aria-checked',light);$('knob').style.left=light?'27px':'3px'}
+theme(store.get('dukaanhub-theme')==='light');
+$('theme-btn').onclick=()=>{const l=!app.classList.contains('light');theme(l);store.set('dukaanhub-theme',l?'light':'dark')};
+const menu=open=>{$('menuOpen').hidden=!open;$('mobile-menu-btn').setAttribute('aria-expanded',open)};
+$('mobile-menu-btn').onclick=()=>menu($('menuOpen').hidden);
+addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+const parseStored=k=>{const v=store.get(k);if(!v)return null;try{return JSON.parse(v)}catch(e){return v}};
+const host=location.hostname||'localhost';
+const isBackendHost=location.protocol.startsWith('http')&&location.port==='5000';
+const API=isBackendHost?'/api/products':`http://${host}:5000/api/products`;
+const ME_API=isBackendHost?'/api/me':`http://${host}:5000/api/me`;
+const LOGOUT_API=(location.port==='5000'||!location.port)?'/api/auth/logout':`http://${host}:5000/api/auth/logout`;
+const getHeaders=()=>{const t=store.get('dukaanhub-token');return t?{Authorization:'Bearer '+t}:{}};
+
+function applyProfile(userObj, bizObj){
+  const displayName=typeof userObj==='string'
+    ?userObj
+    :(userObj&&(userObj.ownerName||userObj.name))
+      ||(typeof bizObj==='string'?bizObj:(bizObj&&(bizObj.name||bizObj.businessName)))
+      ||(userObj&&userObj.email)
+      ||'';
+  const roleText=typeof bizObj==='string'
+    ?bizObj
+    :(bizObj&&(bizObj.name||bizObj.businessName))||(userObj&&userObj.role)||'';
+  if(displayName){
+    $('profile-name').textContent=displayName;
+    const parts=displayName.trim().split(/\s+/);
+    const initials=parts.length>1
+      ?((parts[0][0]||'')+(parts[parts.length-1][0]||''))
+      :displayName.trim().slice(0,2);
+    if(initials)$('profile-initials').textContent=initials.toUpperCase();
+  }
+  if(roleText)$('profile-role').textContent=roleText;
+}
+
+const cachedUser=parseStored('dukaanhub-user'),cachedBiz=parseStored('dukaanhub-business');
+applyProfile(cachedUser,cachedBiz);
+if(!cachedUser||!cachedBiz){
+  fetch(ME_API,{credentials:'include',headers:getHeaders()})
+    .then(r=>r.ok?r.json():null)
+    .then(data=>{
+      if(data&&data.user){
+        try{
+          store.set('dukaanhub-user',JSON.stringify(data.user));
+          if(data.user.business)store.set('dukaanhub-business',JSON.stringify(data.user.business));
+        }catch(e){}
+        applyProfile(data.user,data.user.business);
+      }
+    }).catch(()=>{});
+}
+
+$('logout-btn').onclick=async()=>{['dukaanhub-token','dukaanhub-business','dukaanhub-user'].forEach(store.del);try{await fetch(LOGOUT_API,{method:'POST',credentials:'include'})}catch(e){}location.href='login.html'};
+document.querySelectorAll('.card').forEach(c=>c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}));
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+const compactInr=n=>{const v=Number(n||0);if(v>=100000)return '₹'+(v/100000).toFixed(1)+'L';if(v>=1000)return '₹'+(v/1000).toFixed(1)+'k';return '₹'+Math.round(v)};
+const localDateKey=d=>{const dt=d instanceof Date?d:new Date(d);return dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0')};
+const localMonthKey=d=>{const dt=d instanceof Date?d:new Date(d);return dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')};
+
+let filter='All';
+let rows=[];
+function apply(){
+  const q=$('q').value.toLowerCase();
+  let n=0;
+  rows.forEach(r=>{
+    const s=r.cells[7].textContent.trim();
+    const ok=(r.cells[0].textContent+' '+r.cells[1].textContent).toLowerCase().includes(q)&&(filter==='All'||(filter==='Low / out'?s==='Low'||s==='Out':s===filter));
+    r.hidden=!ok;
+    if(ok)n++;
+  });
+  $('empty').hidden=n>0;
+  $('empty').firstElementChild.textContent=rows.length?'No products match.':'No products recorded yet.';
+}
+$('q').oninput=apply;
+document.querySelectorAll('.flt').forEach(b=>b.onclick=()=>{
+  filter=b.textContent.trim();
+  document.querySelectorAll('.flt').forEach(x=>{
+    const on=x===b;
+    x.setAttribute('aria-pressed',on);
+    x.style.background=on?'var(--accent)':'transparent';
+    x.style.color=on?'var(--onaccent)':'var(--muted)';
+  });
+  apply();
+});
+$('export-btn').onclick=()=>{
+  const csv=[...$('stock').rows].filter(r=>!r.hidden).map(r=>[...r.cells].map(c=>'"'+c.textContent.trim().replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));
+  a.download='dukaanhub-stock.csv';
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+
+function mergeBills(apiBills, productsById){
+  const byNo=new Map();
+  (Array.isArray(apiBills)?apiBills:[]).forEach(b=>{
+    if(!b||!b.invoice_no)return;
+    const items=Array.isArray(b.items)?b.items:[];
+    byNo.set(b.invoice_no,{
+      invoiceNo:b.invoice_no,
+      customer:b.customer_name||'Walk-in Customer',
+      paymentMode:b.payment_mode||'Cash',
+      grandTotal:Number(b.grand_total)||0,
+      cogsTotal:Number(b.cogs_total)||0,
+      items,
+      billedAt:b.billed_at?new Date(b.billed_at):new Date()
+    });
+  });
+  try{
+    const local=JSON.parse(store.get('dukaanhub-bills')||'[]');
+    if(Array.isArray(local)){
+      local.forEach(b=>{
+        if(!b||!b.id||byNo.has(b.id))return;
+        let cogs=0;
+        const items=(Array.isArray(b.items)?b.items:[]).map(it=>{
+          const p=productsById.get(it.sku);
+          const qty=Number(it.qty)||0;
+          const ws=p?Number(p.price_wholesale)||0:0;
+          const mrp=p?Number(p.price_mrp)||0:0;
+          const disc=p?Number(p.discount_percent)||0:0;
+          const unitPrice=mrp*(1-disc/100);
+          cogs+=ws*qty;
+          return {inventoryId:it.sku,productName:p?p.product_name:it.sku,vendorName:p?p.vendor_name:'',qty,unitPrice,wholesalePrice:ws,lineTotal:unitPrice*qty};
+        });
+        byNo.set(b.id,{
+          invoiceNo:b.id,
+          customer:b.customer||'Walk-in Customer',
+          paymentMode:b.paymentMode||'Cash',
+          grandTotal:Number(b.total)||0,
+          cogsTotal:cogs,
+          items,
+          billedAt:b.ts?new Date(b.ts):new Date()
+        });
+      });
+    }
+  }catch(e){}
+  return Array.from(byNo.values()).sort((a,b)=>b.billedAt.getTime()-a.billedAt.getTime());
+}
+
+function setDeltaBadge(el, pct, isCount){
+  if(!el)return;
+  if(isCount){
+    el.textContent=(pct>0?'+':'')+pct;
+  }else{
+    el.textContent=(pct>0?'+':'')+pct.toFixed(1)+'%';
+  }
+  if(pct>0){el.style.color='var(--ok)';el.style.background='var(--okbg)';}
+  else if(pct<0){el.style.color='var(--bad)';el.style.background='var(--badbg)';}
+  else{el.style.color='var(--muted)';el.style.background='var(--elev)';}
+}
+
+function renderAnalytics(products, apiBills){
+  const productsById=new Map(products.map(p=>[p.inventory_id,p]));
+  const bills=mergeBills(apiBills,productsById);
+  const now=new Date();
+  const todayKey=localDateKey(now);
+  const yest=new Date(now);yest.setDate(yest.getDate()-1);
+  const yestKey=localDateKey(yest);
+
+  if($('analytics-date')){
+    const ds=now.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+    $('analytics-date').textContent=`${ds} · ${products.length} product${products.length===1?'':'s'} · ${bills.length} bill${bills.length===1?'':'s'} synced`;
+  }
+
+  // 1. Today's KPIs
+  const todayBills=bills.filter(b=>localDateKey(b.billedAt)===todayKey);
+  const yestBills=bills.filter(b=>localDateKey(b.billedAt)===yestKey);
+
+  const todaySales=todayBills.reduce((s,b)=>s+b.grandTotal,0);
+  const yestSales=yestBills.reduce((s,b)=>s+b.grandTotal,0);
+  const todayCount=todayBills.length;
+  const yestCount=yestBills.length;
+  const todayAvg=todayCount?todaySales/todayCount:0;
+  const yestAvg=yestCount?yestSales/yestCount:0;
+  const todayCogs=todayBills.reduce((s,b)=>s+b.cogsTotal,0);
+  const yestCogs=yestBills.reduce((s,b)=>s+b.cogsTotal,0);
+  const todayProfit=todaySales-todayCogs;
+  const yestProfit=yestSales-yestCogs;
+
+  const pctChange=(cur,prev)=>prev>0?((cur-prev)/prev)*100:(cur>0?100:0);
+
+  $('kpi-today-sales').textContent=inr(todaySales);
+  setDeltaBadge($('kpi-today-sales-delta'),pctChange(todaySales,yestSales),false);
+
+  $('kpi-today-invoices').textContent=todayCount;
+  setDeltaBadge($('kpi-today-invoices-delta'),todayCount-yestCount,true);
+
+  $('kpi-avg-bill').textContent=inr(todayAvg);
+  setDeltaBadge($('kpi-avg-bill-delta'),pctChange(todayAvg,yestAvg),false);
+
+  const marginPct=todaySales>0?(todayProfit/todaySales)*100:0;
+  $('kpi-gross-profit-label').textContent=todaySales>0?`Gross profit (${marginPct.toFixed(1)}%)`:'Gross profit';
+  $('kpi-gross-profit').textContent=inr(todayProfit);
+  setDeltaBadge($('kpi-gross-profit-delta'),pctChange(todayProfit,yestProfit),false);
+
+  // 2. Today by hour
+  const hourTotals=new Array(24).fill(0);
+  todayBills.forEach(b=>{hourTotals[b.billedAt.getHours()]+=b.grandTotal;});
+  const activeHours=todayBills.map(b=>b.billedAt.getHours());
+  const startHr=activeHours.length?Math.min(9,...activeHours):9;
+  const endHr=Math.max(21,now.getHours(),...(activeHours.length?activeHours:[18]));
+  const hours=[];
+  for(let h=startHr;h<=Math.min(23,endHr);h++)hours.push(h);
+  const peakVal=Math.max(0,...hours.map(h=>hourTotals[h]));
+  const peakHr=hours.find(h=>hourTotals[h]===peakVal&&peakVal>0);
+  $('hourly-peak').innerHTML=peakHr!=null
+    ?`Peak ${String(peakHr).padStart(2,'0')}:00 · <span class="mono" style="color:var(--ink)">${inr(peakVal)}</span>`
+    :'Peak — · <span class="mono">₹0</span>';
+  $('hourly-bars').innerHTML=hours.map(h=>{
+    const val=hourTotals[h];
+    const barH=peakVal>0&&val>0?Math.max(6,Math.round((val/peakVal)*145)):2;
+    const isPeak=peakVal>0&&val===peakVal;
+    const bg=val>0?(isPeak?'var(--accent)':'var(--muted)'):'var(--line)';
+    const lbl=val>0?compactInr(val):'₹0';
+    return `<div title="${String(h).padStart(2,'0')}:00 ${inr(val)}" style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px">
+      <span class="mono" style="font-size:10px;color:${val>0?'var(--ink)':'var(--muted)'}">${lbl}</span>
+      <div style="width:100%;height:${barH}px;background:${bg};border-radius:3px 3px 0 0;transition:height .25s"></div>
+      <span class="mono" style="font-size:10px;color:var(--muted)">${String(h).padStart(2,'0')}</span>
+    </div>`;
+  }).join('');
+
+  // 3. Payment mix (Today if available, else All settled bills)
+  const mixSource=todayBills.length?todayBills:bills;
+  $('payment-mix-scope').textContent=todayBills.length?'Today':(bills.length?'All settled bills':'Today');
+  const mixMap={UPI:0,Cash:0,Credit:0,Card:0};
+  mixSource.forEach(b=>{
+    const m=(b.paymentMode||'Cash').toLowerCase();
+    if(m.includes('upi'))mixMap.UPI+=b.grandTotal;
+    else if(m.includes('khata')||m.includes('credit'))mixMap.Credit+=b.grandTotal;
+    else if(m.includes('card'))mixMap.Card+=b.grandTotal;
+    else if(m.includes('cash'))mixMap.Cash+=b.grandTotal;
+    else mixMap[b.paymentMode]=(mixMap[b.paymentMode]||0)+b.grandTotal;
+  });
+  const mixTotal=Object.values(mixMap).reduce((a,b)=>a+b,0);
+  $('payment-mix-list').innerHTML=Object.entries(mixMap).map(([mode,amt])=>{
+    const pct=mixTotal>0?Math.round((amt/mixTotal)*100):0;
+    return `<div style="margin-bottom:18px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span>${esc(mode)}</span><span class="mono">${inr(amt)} · ${pct}%</span></div>
+      <div style="height:6px;background:var(--line);border-radius:3px"><div style="height:6px;width:${pct}%;background:var(--accent);border-radius:3px;transition:width .3s"></div></div>
+    </div>`;
+  }).join('');
+
+  // 4. Last 12 months + prior 12 months
+  const months=[];
+  for(let i=11;i>=0;i--){
+    const d=new Date(now.getFullYear(),now.getMonth()-i,1);
+    months.push({key:localMonthKey(d),label:d.toLocaleString('en-US',{month:'short'}),total:0});
+  }
+  const prevMonths=[];
+  for(let i=23;i>=12;i--){
+    const d=new Date(now.getFullYear(),now.getMonth()-i,1);
+    prevMonths.push({key:localMonthKey(d),label:d.toLocaleString('en-US',{month:'short'}),total:0});
+  }
+  const monthLookup=new Map(months.map(m=>[m.key,m]));
+  const prevLookup=new Map(prevMonths.map(m=>[m.key,m]));
+
+  if(bills.length>0){
+    bills.forEach(b=>{
+      const mk=localMonthKey(b.billedAt);
+      if(monthLookup.has(mk))monthLookup.get(mk).total+=b.grandTotal;
+      else if(prevLookup.has(mk))prevLookup.get(mk).total+=b.grandTotal;
+    });
+  }else{
+    products.forEach(p=>{
+      const spm=p.sales_per_month;
+      if(!spm||typeof spm!=='object')return;
+      Object.entries(spm).forEach(([mk,v])=>{
+        const val=Number(v)||0;
+        if(monthLookup.has(mk))monthLookup.get(mk).total+=val;
+        else if(prevLookup.has(mk))prevLookup.get(mk).total+=val;
+      });
+    });
+  }
+
+  const maxMo=Math.max(0,...months.map(m=>m.total));
+  const total12m=months.reduce((s,m)=>s+m.total,0);
+  $('monthly-total-label').textContent=inr(total12m);
+  $('monthly-bars').innerHTML=months.map(m=>{
+    const h=maxMo>0&&m.total>0?Math.max(6,Math.round((m.total/maxMo)*180)):2;
+    const isPeak=maxMo>0&&m.total===maxMo;
+    return `<div title="${m.label} (${m.key}): ${inr(m.total)}" style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px">
+      <span class="mono" style="font-size:10px;color:${m.total>0?'var(--ink)':'var(--muted)'}">${m.total>0?compactInr(m.total):'0'}</span>
+      <div style="width:100%;height:${h}px;background:${m.total>0?(isPeak?'var(--accent)':'var(--muted)'):'var(--line)'};border-radius:3px 3px 0 0"></div>
+      <span class="mono" style="font-size:10px;color:var(--muted)">${m.label}</span>
+    </div>`;
+  }).join('');
+
+  // 5. Month-on-month growth
+  const momRows=[];
+  for(let i=1;i<months.length;i++){
+    const prev=months[i-1].total, cur=months[i].total;
+    const pct=prev>0?((cur-prev)/prev)*100:(cur>0?100:0);
+    momRows.push({label:months[i].label,pct});
+  }
+  const maxAbsMom=Math.max(100,...momRows.map(r=>Math.abs(r.pct)));
+  $('mom-growth-list').innerHTML=momRows.map(r=>{
+    const w=Math.min(50,(Math.abs(r.pct)/maxAbsMom)*50);
+    const left=r.pct>=0?50:(50-w);
+    const col=r.pct>0?'var(--ok)':r.pct<0?'var(--bad)':'var(--muted)';
+    return `<div style="display:grid;grid-template-columns:36px 1fr 56px;align-items:center;gap:8px;height:20px">
+      <span class="mono" style="font-size:11px;color:var(--muted)">${r.label}</span>
+      <div style="position:relative;height:8px"><div style="position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:var(--hover)"></div><div style="position:absolute;height:8px;left:${left}%;width:${w}%;background:${col};border-radius:2px"></div></div>
+      <span class="mono" style="font-size:11px;text-align:right;color:${col}">${(r.pct>0?'+':'')+r.pct.toFixed(1)}%</span>
+    </div>`;
+  }).join('');
+
+  // 6. Cumulative YoY
+  let cumThis=0, cumLast=0;
+  const thisCum=months.map(m=>(cumThis+=m.total));
+  const lastCum=prevMonths.map(m=>(cumLast+=m.total));
+  const maxCum=Math.max(cumThis,cumLast,1);
+  const yoyDiff=cumLast>0?((cumThis-cumLast)/cumLast)*100:(cumThis>0?100:0);
+  $('yoy-legend').innerHTML=`<span style="color:var(--accent)">━ This year ${inr(cumThis)}</span><span style="color:var(--muted)">┅ Last year ${inr(cumLast)}</span><span class="mono" style="color:${yoyDiff>0?'var(--ok)':yoyDiff<0?'var(--bad)':'var(--muted)'}">${(yoyDiff>0?'+':'')+yoyDiff.toFixed(1)}%</span>`;
+  const toPts=arr=>arr.map((v,i)=>{
+    const x=Math.round((i/11)*1000);
+    const y=Math.round(217-(v/maxCum)*195);
+    return `${x},${y}`;
+  }).join(' ');
+  $('yoy-last-line').setAttribute('points',toPts(lastCum));
+  $('yoy-this-line').setAttribute('points',toPts(thisCum));
+  $('yoy-this-line').setAttribute('stroke',cumThis>0?'var(--accent)':'var(--line)');
+  $('yoy-empty-text').style.display=(cumThis>0||cumLast>0)?'none':'';
+  $('yoy-xlabels').innerHTML=[0,3,6,9,11].map(i=>`<span>${months[i].label}</span>`).join('');
+
+  // 7. 30-day & 12-month item sales + Vendor Turnover
+  const ms30=30*86400000, ms365=365*86400000;
+  const sold30Qty=new Map(), sold30Cost=new Map(), sold365CostByVendor=new Map();
+  bills.forEach(b=>{
+    const age=now.getTime()-b.billedAt.getTime();
+    (b.items||[]).forEach(it=>{
+      const id=it.inventoryId||it.sku;
+      const qty=Number(it.qty)||0;
+      const p=productsById.get(id);
+      const ws=it.wholesalePrice!=null?Number(it.wholesalePrice):(p?Number(p.price_wholesale)||0:0);
+      const cogs=ws*qty;
+      const vendor=(it.vendorName||(p&&p.vendor_name)||'General').trim()||'General';
+      if(age<=ms30){
+        sold30Qty.set(id,(sold30Qty.get(id)||0)+qty);
+        sold30Cost.set(id,(sold30Cost.get(id)||0)+cogs);
+      }
+      if(age<=ms365){
+        sold365CostByVendor.set(vendor,(sold365CostByVendor.get(vendor)||0)+cogs);
+      }
+    });
+  });
+
+  const stockByVendor=new Map();
+  let totalStockVal=0;
+  products.forEach(p=>{
+    const v=(p.vendor_name||'General').trim()||'General';
+    const sv=(Number(p.units_present)||0)*(Number(p.price_wholesale)||0);
+    totalStockVal+=sv;
+    stockByVendor.set(v,(stockByVendor.get(v)||0)+sv);
+  });
+  const vendors=Array.from(new Set([...stockByVendor.keys(),...sold365CostByVendor.keys()]));
+  const totalCogs12m=Array.from(sold365CostByVendor.values()).reduce((a,b)=>a+b,0);
+  const overallRatio=totalStockVal>0?totalCogs12m/totalStockVal:0;
+  $('turnover-ratio').textContent=overallRatio.toFixed(1)+'×';
+  $('turnover-ratio').style.color=overallRatio>0?'var(--ink)':'var(--muted)';
+  $('turnover-ratio-sub').textContent=`COGS ${inr(totalCogs12m)} ÷ stock value ${inr(totalStockVal)}`;
+  $('turnover-days').textContent=overallRatio>0?Math.round(365/overallRatio)+'d':'—';
+  $('turnover-days').style.color=overallRatio>0?'var(--ink)':'var(--muted)';
+
+  $('turnover-tbody').innerHTML=vendors.length?vendors.map(v=>{
+    const cogs=sold365CostByVendor.get(v)||0;
+    const sv=stockByVendor.get(v)||0;
+    const ratio=sv>0?cogs/sv:0;
+    const days=ratio>0?Math.round(365/ratio)+'d':'—';
+    return `<tr class="row" style="border-top:1px solid var(--line);text-align:right">
+      <td style="text-align:left;padding:8px">${esc(v)}</td>
+      <td class="mono" style="padding:8px">${inr(cogs)}</td>
+      <td class="mono" style="padding:8px">${inr(sv)}</td>
+      <td class="mono" style="padding:8px">${ratio.toFixed(1)}×</td>
+      <td class="mono" style="padding:8px;color:var(--muted)">${days}</td>
+    </tr>`;
+  }).join(''):'<tr style="border-top:1px solid var(--line)"><td colspan="5" style="padding:28px 8px;text-align:center;color:var(--muted)">No turnover data recorded yet.</td></tr>';
+
+  // 8. Stock of each product table
+  const tbody=$('stock').tBodies[0];
+  tbody.innerHTML=products.map(p=>{
+    const stock=Number(p.units_present)||0;
+    const reorder=p.reorder_level!=null?Number(p.reorder_level):10;
+    const sold=sold30Qty.get(p.inventory_id)||0;
+    const dailyRate=sold/30;
+    const cover=stock<=0?'0d':dailyRate>0?Math.round(stock/dailyRate)+'d':'∞';
+    const val=stock*(Number(p.price_wholesale)||0);
+    const st=stock<=0?'Out':stock<=reorder?'Low':(sold===0?'Slow':'Healthy');
+    const stCol=st==='Out'?'var(--bad)':st==='Low'?'#FFB020':st==='Slow'?'var(--muted)':'var(--ok)';
+    return `<tr class="row" style="border-top:1px solid var(--line);text-align:right">
+      <td style="text-align:left;padding:8px;font-weight:500">${esc(p.product_name)}</td>
+      <td class="mono" style="text-align:left;padding:8px;color:var(--muted)">${esc(p.inventory_id)}</td>
+      <td class="mono" style="padding:8px">${stock} ${esc(p.unit||'pcs')}</td>
+      <td class="mono" style="padding:8px;color:var(--muted)">${reorder}</td>
+      <td class="mono" style="padding:8px">${sold}</td>
+      <td class="mono" style="padding:8px;color:var(--muted)">${cover}</td>
+      <td class="mono" style="padding:8px">${inr(val)}</td>
+      <td class="mono" style="padding:8px;color:${stCol}">${st}</td>
+    </tr>`;
+  }).join('');
+  rows=[...tbody.rows];
+  apply();
+
+  // 9. Bottom 3 cards: Top sellers, Reorder now, Credit outstanding
+  const topList=Array.from(sold30Qty.entries()).map(([id,qty])=>{
+    const p=productsById.get(id);
+    return {id,name:p?p.product_name:id,qty,cost:sold30Cost.get(id)||0};
+  }).sort((a,b)=>b.cost-a.cost||b.qty-a.qty).slice(0,5);
+
+  $('top-sellers-body').innerHTML=topList.length?topList.map(t=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--line)">
+    <div style="min-width:0;padding-right:8px"><div style="font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(t.name)}</div><div class="mono" style="font-size:11px;color:var(--muted)">${t.qty} sold (30d)</div></div>
+    <span class="mono" style="font-weight:600">${inr(t.cost)}</span>
+  </div>`).join(''):'<div style="padding:18px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px">No sales recorded in the last 30 days.</div>';
+
+  const reorderList=products.filter(p=>(Number(p.units_present)||0)<=(p.reorder_level!=null?Number(p.reorder_level):10))
+    .sort((a,b)=>(Number(a.units_present)||0)-(Number(b.units_present)||0)).slice(0,6);
+  $('reorder-now-body').innerHTML=reorderList.length?reorderList.map(p=>{
+    const st=Number(p.units_present)||0, re=p.reorder_level!=null?Number(p.reorder_level):10;
+    return `<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--line)">
+      <div style="min-width:0;padding-right:8px"><div style="font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.product_name)}</div><div class="mono" style="font-size:11px;color:var(--muted)">${esc(p.inventory_id)}</div></div>
+      <span class="mono" style="color:${st<=0?'var(--bad)':'#FFB020'}">${st}/${re} ${esc(p.unit||'pcs')}</span>
+    </div>`;
+  }).join(''):'<div style="padding:18px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px">No items currently below reorder level.</div>';
+
+  let c0=0,c31=0,c60=0;
+  bills.forEach(b=>{
+    const m=(b.paymentMode||'').toLowerCase();
+    if(!m.includes('khata')&&!m.includes('credit'))return;
+    const days=Math.floor((now.getTime()-b.billedAt.getTime())/86400000);
+    if(days<=30)c0+=b.grandTotal;
+    else if(days<=60)c31+=b.grandTotal;
+    else c60+=b.grandTotal;
+  });
+  $('credit-total').textContent=inr(c0+c31+c60);
+  $('credit-0-30').textContent=inr(c0);
+  $('credit-31-60').textContent=inr(c31);
+  $('credit-60-plus').textContent=inr(c60);
+}
+
+async function loadAnalytics(){
+  try{
+    const [prodRes,billRes]=await Promise.all([
+      fetch(API,{credentials:'include',headers:getHeaders()}),
+      fetch(API+'/bills',{credentials:'include',headers:getHeaders()}).catch(()=>null)
+    ]);
+    if(prodRes.status===401){location.href='login.html';return;}
+    const products=prodRes.ok?await prodRes.json():[];
+    const bills=billRes&&billRes.ok?await billRes.json():[];
+    renderAnalytics(Array.isArray(products)?products:[],Array.isArray(bills)?bills:[]);
+  }catch(e){
+    renderAnalytics([],[]);
+  }
+}
+
+loadAnalytics();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadAnalytics()});
+window.addEventListener('storage',e=>{if(e.key==='dukaanhub-bills'||e.key==='dukaanhub-inventory')loadAnalytics()});
+</script>
+</body>
+</html>
