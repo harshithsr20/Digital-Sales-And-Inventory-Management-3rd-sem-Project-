@@ -67,7 +67,7 @@ router.get("/", async (req, res) => {
   try {
     const { rows } = await dbPool.query(
       `SELECT inventory_id, product_name, vendor_name, units_present,
-              price_wholesale, price_mrp, discount_percent,
+              price_wholesale, price_mrp, discount_percent, unit, reorder_level,
               total_sales, sales_per_month, max_sales_month, created_at
          FROM products WHERE business_id = $1 ORDER BY created_at DESC`,
       [req.businessId]
