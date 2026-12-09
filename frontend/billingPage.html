@@ -524,7 +524,7 @@
                     <button class="btn-stepper" id="btn-input-qty-dec" type="button">−</button>
                     <input
                       class="w-full bg-transparent text-center text-ink font-mono text-[14px] focus:outline-none [appearance:textfield] [&amp;::-webkit-outer-spin-button]:appearance-none [&amp;::-webkit-inner-spin-button]:appearance-none"
-                      id="input-item-qty" max="99" min="1" type="number" value="1">
+                      id="input-item-qty" min="1" type="number" value="1">
                     <button class="btn-stepper" id="btn-input-qty-inc" type="button">+</button>
                   </div>
                 </div>
@@ -631,29 +631,39 @@
                   <span class="material-symbols-outlined text-secondary text-[16px]">payments</span>
                   <span>Cash Tendered:</span>
                   <input
+                    id="cash-tendered-input"
                     class="w-24 bg-surface border border-border text-ink font-mono text-[12px] px-2 py-0.5 rounded-[4px] focus:outline-none focus:border-primary-container"
-                  type="number" value="0">
+                    min="0" step="0.01" type="number" value="0">
                 </div>
                 <div class="flex items-center gap-space-xs">
                   <span>Change Due:</span>
-                  <span class="font-mono text-success text-[12px] font-medium">₹0.00</span>
+                  <span id="cash-change-due" class="font-mono text-success text-[12px] font-medium">₹0.00</span>
                 </div>
               </div>
             </section>
             <!-- 4. Collapsible Live Product Inventory Drawer & Status Table -->
             <section class="bg-surface rounded-[6px] border border-border flex flex-col overflow-hidden">
-              <div class="p-space-md flex items-center justify-between border-b border-border bg-surface-elevated/40">
+              <div class="p-space-md flex flex-wrap items-center justify-between gap-space-sm border-b border-border bg-surface-elevated/40">
                 <div class="flex items-center gap-space-xs">
                   <span class="material-symbols-outlined text-ink-muted text-[18px]">table_view</span>
                   <span class="font-head text-[16px] font-semibold text-ink">Catalog Master &amp; Live Stock
                     Balance</span>
-                    <span class="px-2 py-0.5 rounded-[4px] bg-surface-container text-ink-muted font-mono text-[11px]">0
+                    <span id="catalog-sku-count" class="px-2 py-0.5 rounded-[4px] bg-surface-container text-ink-muted font-mono text-[11px]">0
                       active SKUs</span>
                 </div>
                 <div class="flex items-center gap-space-sm">
+                  <div class="relative">
+                    <span class="material-symbols-outlined absolute left-2 top-1/2 -translate-y-1/2 text-ink-muted text-[15px] pointer-events-none">search</span>
+                    <input
+                      id="catalog-search"
+                      type="search"
+                      placeholder="Filter catalogue..."
+                      aria-label="Filter catalogue products"
+                      class="w-40 sm:w-48 bg-surface border border-border focus:border-primary-container focus:outline-none text-ink font-body text-[12px] pl-7 pr-2 py-1 rounded-[6px] transition-colors">
+                  </div>
                   <button class="btn-link-action" id="btn-reset-demo-stock" type="button">
                     <span class="material-symbols-outlined text-[14px]">refresh</span>
-                    <span>Reset Demo Stock</span>
+                    <span>Refresh Stock</span>
                   </button>
                   <button class="btn-standard !min-h-[28px] !h-7 !w-7 !p-0" id="btn-toggle-inventory" type="button">
                     <span class="material-symbols-outlined text-[18px]" id="inventory-chevron">keyboard_arrow_up</span>
@@ -667,20 +677,19 @@
                     <tr
                       class="border-b border-border bg-surface-elevated text-ink-muted font-body text-[12px] uppercase tracking-wider">
                       <th class="py-2.5 px-space-md font-medium">SKU ID</th>
-                      <th class="py-2.5 px-space-md font-medium">Product Description</th>
-                      <th class="py-2.5 px-space-md font-medium">Category</th>
+                      <th class="py-2.5 px-space-md font-medium">Product</th>
+                      <th class="py-2.5 px-space-md font-medium">Vendor</th>
+                      <th class="py-2.5 px-space-md font-medium text-right">Wholesale (₹)</th>
                       <th class="py-2.5 px-space-md font-medium text-right">MRP (₹)</th>
-                      <th class="py-2.5 px-space-md font-medium text-right">GST %</th>
                       <th class="py-2.5 px-space-md font-medium text-right">Live Stock</th>
                       <th class="py-2.5 px-space-md font-medium text-center">Status</th>
                       <th class="py-2.5 px-space-md font-medium text-right">Action</th>
                     </tr>
                   </thead>
                   <tbody class="divide-y divide-border text-ink text-[13px] font-body" id="inventory-tbody">
-                        <!-- Inventory rows will be populated dynamically from catalog data -->
                     <tr>
                       <td colspan="8" class="py-8 px-space-md text-center text-ink-muted font-body text-[13px]">
-                        No catalog data loaded. Connect to backend to fetch inventory.
+                        Loading catalogue products...
                       </td>
                     </tr>
                   </tbody>
@@ -697,13 +706,13 @@
               <!-- Terminal Header Stamp -->
               <div class="flex flex-col items-center text-center border-b border-dashed border-border pb-space-sm">
                 <div class="flex items-center gap-1">
-                  <span class="font-head text-[17px] font-semibold tracking-wider text-ink uppercase">STORE
+                  <span id="receipt-store-name" class="font-head text-[17px] font-semibold tracking-wider text-ink uppercase">STORE
                     NAME</span>
                 </div>
-                <span class="font-body text-ink-muted text-[11px]">CITY, STATE · PINCODE</span>
+                <span id="receipt-store-address" class="font-body text-ink-muted text-[11px]">CITY, STATE · PINCODE</span>
                 <div class="flex items-center gap-space-xs font-mono text-[10px] text-ink-muted mt-1">
                   <span>GSTIN:</span>
-                  <span class="text-ink">XXXXXXXXXXXX</span>
+                  <span id="receipt-store-gstin" class="text-ink">XXXXXXXXXXXX</span>
                 </div>
                 <span class="font-mono text-secondary text-[10px] tracking-widest mt-0.5">TAX INVOICE · RETAIL
                   MEMO</span>
@@ -712,7 +721,7 @@
               <div class="grid grid-cols-2 text-ink-muted font-body text-[11px] border-b border-border/60 pb-space-xs">
                 <div>
                   <span>Bill No:</span>
-                  <span class="font-mono text-ink" id="ticket-invoice-no">INV-XXXX-XXXX</span>
+                  <span class="font-mono text-ink" id="ticket-invoice-no">INV-DRAFT</span>
                 </div>
                 <div class="text-right">
                   <span class="font-mono text-ink" id="ticket-time">DD-MMM-YYYY HH:MM</span>
@@ -723,8 +732,8 @@
               <!-- Customer Recipient Meta -->
               <div
                 class="bg-surface/70 px-2 py-1 rounded-[4px] border border-border/50 text-[11px] font-body flex items-center justify-between text-ink-muted">
-                <span class="text-ink">Customer Name</span>
-                <span class="font-mono">+91 XXXXX XXXXX</span>
+                <span id="receipt-customer-name" class="text-ink">Walk-in Customer</span>
+                <span id="receipt-customer-meta" class="font-mono">+91 XXXXX XXXXX</span>
               </div>
               <!-- Interactive Line Items List -->
               <div class="flex flex-col gap-space-xs py-space-xs min-h-[140px] max-h-[300px] overflow-y-auto pr-1"
@@ -862,15 +871,30 @@
         </div>
       </div>
     </div>
+    <div id="billing-toast"
+      class="fixed bottom-5 right-5 z-[70] max-w-sm px-4 py-2.5 rounded-lg border border-border bg-surface-elevated text-ink text-xs font-body shadow-xl transition-all duration-200 translate-y-4 opacity-0 pointer-events-none"
+      role="status" aria-live="polite"></div>
+
     <script>
       (() => {
-        // Master Catalog State — to be populated from backend
+        const host = window.location.hostname || 'localhost';
+        const isBackendHost = window.location.protocol.startsWith('http') && window.location.port === '5000';
+        const API = isBackendHost ? '/api/products' : `http://${host}:5000/api/products`;
+        const ME_API = isBackendHost ? '/api/me' : `http://${host}:5000/api/me`;
+        const INV_KEY = 'dukaanhub-inventory';
+        const BILLS_KEY = 'dukaanhub-bills';
+
+        // Master Catalog State populated from backend
         const catalog = {};
+        let catalogList = [];
 
-        // Cart starts empty — items added via UI
+        // Cart state
         let currentCart = [];
-
+        let cartSettled = false;
         let selectedPaymentMode = 'Cash';
+        let lastGrandTotal = 0;
+        let lastTotalDiscount = 0;
+        let isSettling = false;
 
         // DOM Elements
         const receiptContainer = document.getElementById('receipt-items-container');
@@ -883,6 +907,12 @@
         const discountValInput = document.getElementById('discount-val');
         const calcPaymodeBadge = document.getElementById('calc-paymode-badge');
         const posStatusLine = document.getElementById('pos-status-line');
+        const inventoryTbody = document.getElementById('inventory-tbody');
+        const catalogSkuCount = document.getElementById('catalog-sku-count');
+        const catalogSearchInput = document.getElementById('catalog-search');
+        const customerSearchInput = document.getElementById('customer-search');
+        const btnSettleInvoice = document.getElementById('btn-settle-invoice');
+        const billingToast = document.getElementById('billing-toast');
 
         // Preview elements
         const prevName = document.getElementById('sku-preview-name');
@@ -902,21 +932,345 @@
         const elRoundOff = document.getElementById('calc-round-off');
         const elGrandTotal = document.getElementById('calc-grand-total');
 
+        const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;'
+        }[c]));
+
+        let toastTimer = null;
+        function showToast(message, tone = 'info') {
+          if (!billingToast) return;
+          billingToast.textContent = message;
+          const borderCls = tone === 'error'
+            ? 'border-danger text-danger'
+            : tone === 'success'
+              ? 'border-primary-container text-ink'
+              : 'border-border text-ink';
+          billingToast.className = `fixed bottom-5 right-5 z-[70] max-w-sm px-4 py-2.5 rounded-lg border bg-surface-elevated text-xs font-body shadow-xl transition-all duration-200 pointer-events-none ${borderCls}`;
+          billingToast.style.opacity = '1';
+          billingToast.style.transform = 'translateY(0)';
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => {
+            billingToast.style.opacity = '0';
+            billingToast.style.transform = 'translateY(16px)';
+          }, 3500);
+        }
+
+        function getAuthHeaders(extra = {}) {
+          const headers = { ...extra };
+          try {
+            const token = localStorage.getItem('dukaanhub-token');
+            if (token) headers['Authorization'] = 'Bearer ' + token;
+          } catch (e) { }
+          return headers;
+        }
+
+        function formatTicketTimestamp(date = new Date()) {
+          return date.toLocaleString('en-IN', {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+          });
+        }
+
+        function hydrateReceiptHeader() {
+          const ticketTimeEl = document.getElementById('ticket-time');
+          if (ticketTimeEl) ticketTimeEl.textContent = formatTicketTimestamp();
+
+          const applyBusiness = (biz) => {
+            if (!biz || typeof biz !== 'object') return;
+            const nameEl = document.getElementById('receipt-store-name');
+            const addrEl = document.getElementById('receipt-store-address');
+            const gstEl = document.getElementById('receipt-store-gstin');
+            if (nameEl && (biz.name || biz.businessName)) nameEl.textContent = biz.name || biz.businessName;
+            if (addrEl && biz.address) addrEl.textContent = biz.address;
+            if (gstEl && biz.gstNumber) gstEl.textContent = biz.gstNumber;
+          };
+
+          try {
+            const storedBiz = JSON.parse(localStorage.getItem('dukaanhub-business') || 'null');
+            applyBusiness(storedBiz);
+            if (!storedBiz || !storedBiz.address) {
+              fetch(ME_API, { credentials: 'include', headers: getAuthHeaders() })
+                .then((res) => (res.ok ? res.json() : null))
+                .then((data) => {
+                  if (data && data.user && data.user.business) {
+                    applyBusiness(data.user.business);
+                    try { localStorage.setItem('dukaanhub-business', JSON.stringify(data.user.business)); } catch (e) { }
+                  }
+                })
+                .catch(() => { });
+            }
+          } catch (e) { }
+        }
+
+        function mapApiProduct(p) {
+          return {
+            sku: p.inventory_id,
+            name: p.product_name,
+            vendor: p.vendor_name || '',
+            unit: p.unit || 'pcs',
+            stock: Math.max(0, Number(p.units_present) || 0),
+            reorder: p.reorder_level != null ? Number(p.reorder_level) : 10,
+            wholesale: Number(p.price_wholesale) || 0,
+            mrp: Number(p.price_mrp) || 0,
+            discount: Number(p.discount_percent) || 0,
+            gst: Number(p.gst_percent) || 0
+          };
+        }
+
+        function getEffectiveUnitPrice(prod) {
+          if (!prod) return 0;
+          const disc = Math.min(100, Math.max(0, Number(prod.discount) || 0));
+          return prod.mrp * (1 - disc / 100);
+        }
+
+        function getCartQtyForSku(sku) {
+          if (cartSettled) return 0;
+          const entry = currentCart.find((i) => i.sku === sku);
+          return entry ? entry.qty : 0;
+        }
+
+        function syncInventoryStorage(rawProducts, settledInvoice = null, billedItems = []) {
+          try {
+            const raw = JSON.parse(localStorage.getItem(INV_KEY) || 'null');
+            const inv = raw && Array.isArray(raw.products)
+              ? {
+                  products: raw.products,
+                  movements: Array.isArray(raw.movements) ? raw.movements : [],
+                  applied: Array.isArray(raw.applied) ? raw.applied : []
+                }
+              : { products: [], movements: [], applied: [] };
+
+            inv.products = rawProducts.filter((p) => p && p.inventory_id).map((p) => ({
+              sku: p.inventory_id,
+              name: p.product_name,
+              supplier: p.vendor_name || '',
+              unit: p.unit || 'pcs',
+              stock: Math.max(0, Number(p.units_present) || 0),
+              reorder: p.reorder_level != null ? Number(p.reorder_level) : 10,
+              cost: Number(p.price_wholesale) || 0,
+              mrp: Number(p.price_mrp) || 0,
+              discount: Number(p.discount_percent) || 0
+            }));
+
+            if (settledInvoice && billedItems.length > 0) {
+              billedItems.forEach((it) => {
+                inv.movements.unshift({
+                  id: Math.random().toString(36).slice(2, 9),
+                  ts: Date.now(),
+                  type: 'OUT',
+                  sku: it.sku,
+                  qty: -Math.abs(Number(it.qty) || 0),
+                  ref: 'Bill ' + settledInvoice,
+                  note: 'Mode: ' + selectedPaymentMode
+                });
+              });
+              inv.movements = inv.movements.slice(0, 300);
+              if (!inv.applied.includes(settledInvoice)) {
+                inv.applied.push(settledInvoice);
+                inv.applied = inv.applied.slice(-1000);
+              }
+            }
+
+            localStorage.setItem(INV_KEY, JSON.stringify(inv));
+          } catch (e) { }
+        }
+
+        function renderCatalogSelect() {
+          const previousSelection = posSelect.value;
+          posSelect.innerHTML = '';
+
+          const placeholder = document.createElement('option');
+          placeholder.value = '';
+          placeholder.disabled = true;
+          placeholder.selected = true;
+          placeholder.textContent = catalogList.length
+            ? 'Select a product from catalogue...'
+            : 'No products in catalogue';
+          posSelect.appendChild(placeholder);
+
+          catalogList.forEach((p) => {
+            const opt = document.createElement('option');
+            opt.value = p.sku;
+            const unitRate = getEffectiveUnitPrice(p);
+            const discTag = p.discount > 0 ? ` (${p.discount}% off)` : '';
+            const stockTag = p.stock > 0 ? `${p.stock} ${p.unit} in stock` : 'Out of stock';
+            opt.textContent = `${p.name} · ${p.sku} · ₹${unitRate.toFixed(2)}${discTag} · ${stockTag}`;
+            if (p.stock <= 0) opt.disabled = true;
+            posSelect.appendChild(opt);
+          });
+
+          if (previousSelection && catalog[previousSelection] && catalog[previousSelection].stock > 0) {
+            posSelect.value = previousSelection;
+          }
+        }
+
+        function renderInventoryTable() {
+          const query = (catalogSearchInput?.value || '').trim().toLowerCase();
+          const filtered = catalogList.filter((p) =>
+            !query ||
+            p.name.toLowerCase().includes(query) ||
+            p.sku.toLowerCase().includes(query) ||
+            p.vendor.toLowerCase().includes(query)
+          );
+
+          if (catalogSkuCount) {
+            catalogSkuCount.textContent = `${catalogList.length} active SKU${catalogList.length === 1 ? '' : 's'}`;
+          }
+
+          if (!catalogList.length) {
+            inventoryTbody.innerHTML = `
+              <tr>
+                <td colspan="8" class="py-8 px-space-md text-center text-ink-muted font-body text-[13px]">
+                  No products listed in your catalogue yet. Add products in the <a href="catalogue.html" class="underline text-ink hover:text-primary-container">Catalogue</a> page.
+                </td>
+              </tr>
+            `;
+            return;
+          }
+
+          if (!filtered.length) {
+            inventoryTbody.innerHTML = `
+              <tr>
+                <td colspan="8" class="py-8 px-space-md text-center text-ink-muted font-body text-[13px]">
+                  No catalogue products match "${esc(query)}".
+                </td>
+              </tr>
+            `;
+            return;
+          }
+
+          inventoryTbody.innerHTML = filtered.map((p) => {
+            const isOut = p.stock <= 0;
+            const isLow = !isOut && p.stock <= p.reorder;
+            const statusCls = isOut
+              ? 'bg-danger/15 text-danger'
+              : isLow
+                ? 'bg-[#FFB020]/15 text-[#FFB020]'
+                : 'bg-success/15 text-success';
+            const statusLabel = isOut ? 'OUT' : isLow ? 'LOW' : 'IN STOCK';
+            const inCart = getCartQtyForSku(p.sku);
+            const maxedOut = isOut || inCart >= p.stock;
+
+            return `
+              <tr class="hover:bg-surface-elevated/50 transition-colors">
+                <td class="py-2.5 px-space-md font-mono text-[12px] text-secondary whitespace-nowrap">${esc(p.sku)}</td>
+                <td class="py-2.5 px-space-md">
+                  <div class="font-medium text-ink">${esc(p.name)}</div>
+                  ${inCart > 0 ? `<div class="font-mono text-[11px] text-secondary mt-0.5">${inCart} in current bill</div>` : ''}
+                </td>
+                <td class="py-2.5 px-space-md text-ink-muted">${esc(p.vendor || '—')}</td>
+                <td class="py-2.5 px-space-md text-right font-mono text-ink-muted">₹${p.wholesale.toFixed(2)}</td>
+                <td class="py-2.5 px-space-md text-right font-mono">
+                  <div class="text-ink">₹${p.mrp.toFixed(2)}</div>
+                  ${p.discount > 0 ? `<div class="text-[11px] text-secondary">${p.discount}% off</div>` : ''}
+                </td>
+                <td class="py-2.5 px-space-md text-right font-mono ${isOut ? 'text-danger' : isLow ? 'text-[#FFB020]' : 'text-ink'} whitespace-nowrap">
+                  ${p.stock} <span class="text-ink-muted text-[11px]">${esc(p.unit)}</span>
+                </td>
+                <td class="py-2.5 px-space-md text-center">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-[4px] font-mono text-[11px] ${statusCls}">${statusLabel}</span>
+                </td>
+                <td class="py-2.5 px-space-md text-right">
+                  <button
+                    type="button"
+                    data-quick-add="${esc(p.sku)}"
+                    ${maxedOut ? 'disabled' : ''}
+                    class="btn-standard !min-h-[28px] !h-7 !px-2.5 !text-[12px] font-mono ${maxedOut ? 'opacity-40 cursor-not-allowed' : 'hover:!border-primary-container hover:!text-primary-container'}">
+                    ${isOut ? 'Out' : inCart >= p.stock ? 'Maxed' : '+ Add'}
+                  </button>
+                </td>
+              </tr>
+            `;
+          }).join('');
+        }
+
         // Update item preview on selection change
         function updatePreview() {
           const sku = posSelect.value;
           const item = catalog[sku];
           if (item && prevName) {
+            const unitRate = getEffectiveUnitPrice(item);
             prevName.textContent = item.name;
-            prevPrice.textContent = `₹${item.mrp.toFixed(2)}`;
-            prevGst.textContent = `${item.gst}% GST`;
-            prevStock.textContent = `${item.stock} units`;
-            if (item.stock <= 3) {
+            prevPrice.textContent = `₹${unitRate.toFixed(2)}`;
+            prevGst.textContent = item.discount > 0
+              ? `${item.discount}% disc · MRP ₹${item.mrp.toFixed(2)}`
+              : `${item.unit || 'pcs'} · ${item.vendor || 'Catalogue'}`;
+            prevStock.textContent = `${item.stock} ${item.unit}`;
+            if (item.stock <= 0) {
               prevStock.className = 'text-danger font-mono font-medium';
+            } else if (item.stock <= item.reorder) {
+              prevStock.className = 'text-[#FFB020] font-mono font-medium';
             } else {
               prevStock.className = 'text-success font-mono font-medium';
             }
+          } else if (prevName) {
+            prevName.textContent = '—';
+            prevPrice.textContent = '₹0.00';
+            prevGst.textContent = 'Select a product';
+            prevStock.textContent = '— units';
+            prevStock.className = 'text-ink-muted font-mono font-medium';
           }
+        }
+
+        function updateCashChangeDue() {
+          const cashInput = document.getElementById('cash-tendered-input');
+          const changeEl = document.getElementById('cash-change-due');
+          if (!cashInput || !changeEl) return;
+          const tendered = parseFloat(cashInput.value) || 0;
+          const change = Math.max(0, tendered - lastGrandTotal);
+          changeEl.textContent = `₹${change.toFixed(2)}`;
+        }
+
+        function addSkuToCart(sku, qtyToAdd) {
+          const prod = catalog[sku];
+          if (!prod) {
+            showToast('Please select a valid product from the catalogue.', 'error');
+            return;
+          }
+          if (prod.stock <= 0) {
+            showToast(`${prod.name} is out of stock.`, 'error');
+            return;
+          }
+
+          if (cartSettled) {
+            currentCart = [];
+            cartSettled = false;
+            document.getElementById('ticket-invoice-no').textContent = 'INV-DRAFT';
+            document.getElementById('ticket-time').textContent = formatTicketTimestamp();
+          }
+
+          const qty = Math.max(1, Math.floor(Number(qtyToAdd) || 1));
+          const existing = currentCart.find((i) => i.sku === sku);
+          const currentInCart = existing ? existing.qty : 0;
+
+          if (currentInCart + qty > prod.stock) {
+            const remaining = Math.max(0, prod.stock - currentInCart);
+            showToast(
+              remaining > 0
+                ? `Only ${prod.stock} ${prod.unit} of ${prod.name} available (${remaining} more can be added).`
+                : `Maximum available stock (${prod.stock} ${prod.unit}) for ${prod.name} is already in the bill.`,
+              'error'
+            );
+            return;
+          }
+
+          if (existing) {
+            existing.qty += qty;
+          } else {
+            currentCart.push({ sku, qty });
+          }
+
+          inputQty.value = 1;
+          renderReceipt();
+          renderInventoryTable();
         }
 
         // Render receipt items & ledger
@@ -924,6 +1278,7 @@
           receiptContainer.innerHTML = '';
 
           let totalGrossMRP = 0;
+          let itemLevelDiscount = 0;
           let base5 = 0;
           let base12 = 0;
           let base18 = 0;
@@ -932,38 +1287,43 @@
             const prod = catalog[entry.sku];
             if (!prod) return;
 
-            const lineTotal = prod.mrp * entry.qty;
-            totalGrossMRP += lineTotal;
+            const lineGross = prod.mrp * entry.qty;
+            const unitRate = getEffectiveUnitPrice(prod);
+            const lineNet = unitRate * entry.qty;
+
+            totalGrossMRP += lineGross;
+            itemLevelDiscount += (lineGross - lineNet);
 
             // Group by GST slab
-            if (prod.gst === 5) base5 += lineTotal;
-            else if (prod.gst === 12) base12 += lineTotal;
-            else if (prod.gst === 18) base18 += lineTotal;
+            if (prod.gst === 5) base5 += lineNet;
+            else if (prod.gst === 12) base12 += lineNet;
+            else if (prod.gst === 18) base18 += lineNet;
 
             const row = document.createElement('div');
             row.className = 'flex flex-col bg-surface p-2 rounded-[6px] border border-border/70 hover:border-border transition-colors gap-1';
             row.innerHTML = `
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-1.5 min-w-0 pr-1">
-            <span class="font-mono text-secondary text-[11px] shrink-0">${prod.sku}</span>
-            <span class="font-body text-[13px] text-ink truncate">${prod.name}</span>
+            <span class="font-mono text-secondary text-[11px] shrink-0">${esc(prod.sku)}</span>
+            <span class="font-body text-[13px] text-ink truncate">${esc(prod.name)}</span>
           </div>
+          ${cartSettled ? '' : `
           <button data-remove-idx="${idx}" class="btn-link-action !text-ink-muted hover:!text-danger !p-0.5" title="Remove line item">
             <span class="material-symbols-outlined text-[14px]">close</span>
-          </button>
+          </button>`}
         </div>
         <div class="flex items-center justify-between text-[11px] font-body">
           <div class="flex items-center gap-2">
+            ${cartSettled ? `<span class="font-mono text-ink text-[12px]">Qty: ${entry.qty}</span>` : `
             <div class="flex items-center gap-1">
               <button data-qty-dec="${idx}" class="btn-stepper !min-h-[22px] !w-[22px] !text-[12px]">−</button>
               <span class="px-1 font-mono text-ink text-[12px]">${entry.qty}</span>
               <button data-qty-inc="${idx}" class="btn-stepper !min-h-[22px] !w-[22px] !text-[12px]">+</button>
-            </div>
-            <span class="text-ink-muted font-mono text-[11px]">@ ₹${prod.mrp.toFixed(2)}</span>
-            <span class="text-border">·</span>
-            <span class="text-ink-muted font-mono text-[11px]">${prod.gst}% GST</span>
+            </div>`}
+            <span class="text-ink-muted font-mono text-[11px]">@ ₹${unitRate.toFixed(2)}</span>
+            ${prod.discount > 0 ? `<span class="text-secondary font-mono text-[10px]">(-${prod.discount}%)</span>` : ''}
           </div>
-          <span class="font-mono text-ink font-semibold text-[12px]">₹${lineTotal.toFixed(2)}</span>
+          <span class="font-mono text-ink font-semibold text-[12px]">₹${lineNet.toFixed(2)}</span>
         </div>
       `;
             receiptContainer.appendChild(row);
@@ -974,45 +1334,57 @@
         <div class="flex flex-col items-center justify-center h-28 text-center text-ink-muted font-body text-[13px] gap-1">
           <span class="material-symbols-outlined text-[24px]">shopping_cart</span>
           <span>No items in draft ticket</span>
-          <span class="text-[11px]">Pick from quick chips or barcode input</span>
+          <span class="text-[11px]">Select from dropdown or click + Add in the catalogue table</span>
         </div>
       `;
           }
 
           // Ledger Computations
+          const afterItemDiscount = Math.max(0, totalGrossMRP - itemLevelDiscount);
           const discType = discountTypeSelect.value;
           const discVal = parseFloat(discountValInput.value) || 0;
-          let discountAmount = 0;
+          let billDiscountAmount = 0;
 
           if (discType === 'pct') {
-            discountAmount = (totalGrossMRP * discVal) / 100;
-            elDiscountLabel.textContent = `Trade Discount (${discVal}%)`;
+            billDiscountAmount = (afterItemDiscount * Math.min(100, Math.max(0, discVal))) / 100;
+            elDiscountLabel.textContent = itemLevelDiscount > 0
+              ? `Discounts (Item + ${discVal}%)`
+              : `Trade Discount (${discVal}%)`;
           } else if (discType === 'flat') {
-            discountAmount = Math.min(discVal, totalGrossMRP);
-            elDiscountLabel.textContent = `Discount (Fixed ₹${discVal})`;
+            billDiscountAmount = Math.min(Math.max(0, discVal), afterItemDiscount);
+            elDiscountLabel.textContent = itemLevelDiscount > 0
+              ? `Discounts (Item + ₹${discVal})`
+              : `Discount (Fixed ₹${discVal})`;
           } else {
-            discountAmount = 0;
-            elDiscountLabel.textContent = 'Discount';
+            billDiscountAmount = 0;
+            elDiscountLabel.textContent = itemLevelDiscount > 0 ? 'Catalogue Discount' : 'Discount';
           }
 
-          const ratio = totalGrossMRP > 0 ? (totalGrossMRP - discountAmount) / totalGrossMRP : 1;
-          const netTaxable = Math.max(0, totalGrossMRP - discountAmount);
+          const totalDiscount = itemLevelDiscount + billDiscountAmount;
+          const ratio = afterItemDiscount > 0 ? (afterItemDiscount - billDiscountAmount) / afterItemDiscount : 1;
+          const netTaxable = Math.max(0, totalGrossMRP - totalDiscount);
 
           const adjBase5 = base5 * ratio;
+          const adjBase12 = base12 * ratio;
           const adjBase18 = base18 * ratio;
 
-          const cgst25 = (adjBase5 * 0.025);
-          const sgst25 = (adjBase5 * 0.025);
-          const cgst90 = (adjBase18 * 0.09);
-          const sgst90 = (adjBase18 * 0.09);
+          const cgst25 = adjBase5 * 0.025;
+          const sgst25 = adjBase5 * 0.025;
+          const cgst60 = adjBase12 * 0.06;
+          const sgst60 = adjBase12 * 0.06;
+          const cgst90 = adjBase18 * 0.09;
+          const sgst90 = adjBase18 * 0.09;
 
-          const exactTotal = netTaxable + (adjBase5 > 0 ? (cgst25 + sgst25) : 0) + (adjBase18 > 0 ? (cgst90 + sgst90) : 0);
+          const exactTotal = netTaxable + cgst25 + sgst25 + cgst60 + sgst60 + cgst90 + sgst90;
           const roundedGrand = Math.round(exactTotal);
           const roundOff = roundedGrand - exactTotal;
 
+          lastGrandTotal = roundedGrand;
+          lastTotalDiscount = totalDiscount;
+
           // Apply to UI
           elMrpGross.textContent = `₹${totalGrossMRP.toFixed(2)}`;
-          elDiscountVal.textContent = discountAmount > 0 ? `-₹${discountAmount.toFixed(2)}` : '₹0.00';
+          elDiscountVal.textContent = totalDiscount > 0 ? `-₹${totalDiscount.toFixed(2)}` : '₹0.00';
           elTaxableVal.textContent = `₹${netTaxable.toFixed(2)}`;
           elCgst25.textContent = `₹${cgst25.toFixed(2)}`;
           elSgst25.textContent = `₹${sgst25.toFixed(2)}`;
@@ -1023,52 +1395,97 @@
 
           // Update Status Line
           const totalCount = currentCart.reduce((acc, curr) => acc + curr.qty, 0);
-          posStatusLine.textContent = `Bill in progress (${totalCount} item${totalCount === 1 ? '' : 's'}) · Synced now`;
+          posStatusLine.textContent = cartSettled
+            ? `Invoice settled (${totalCount} item${totalCount === 1 ? '' : 's'}) · Inventory deducted`
+            : `Bill in progress (${totalCount} item${totalCount === 1 ? '' : 's'}) · Synced now`;
+
+          calcPaymodeBadge.textContent = cartSettled
+            ? `${selectedPaymentMode} · Paid`
+            : `${selectedPaymentMode} Settle`;
+
+          updateCashChangeDue();
+        }
+
+        function applyProductList(rows) {
+          Object.keys(catalog).forEach((k) => delete catalog[k]);
+          catalogList = Array.isArray(rows) ? rows.map(mapApiProduct) : [];
+          catalogList.forEach((p) => {
+            catalog[p.sku] = p;
+          });
+        }
+
+        async function loadCatalogue(silent = false) {
+          try {
+            const res = await fetch(API, {
+              credentials: 'include',
+              headers: getAuthHeaders()
+            });
+            if (res.status === 401) {
+              location.href = 'login.html';
+              return false;
+            }
+            if (!res.ok) throw new Error('Could not fetch catalogue');
+            const rows = await res.json();
+            applyProductList(rows);
+            syncInventoryStorage(rows);
+            renderCatalogSelect();
+            renderInventoryTable();
+            updatePreview();
+            renderReceipt();
+            if (!silent) showToast(`Synced ${catalogList.length} product${catalogList.length === 1 ? '' : 's'} from catalogue.`, 'success');
+            return true;
+          } catch (err) {
+            inventoryTbody.innerHTML = `
+              <tr>
+                <td colspan="8" class="py-8 px-space-md text-center text-danger font-body text-[13px]">
+                  Could not load catalogue from backend. Ensure the server is running and you are logged in.
+                </td>
+              </tr>
+            `;
+            if (!silent) showToast('Could not refresh catalogue from backend.', 'error');
+            return false;
+          }
         }
 
         // Event Listeners: Add Item
         btnAdd.addEventListener('click', () => {
           const sku = posSelect.value;
-          const qty = parseInt(inputQty.value, 10) || 1;
-          const existing = currentCart.find(i => i.sku === sku);
-
-          if (existing) {
-            existing.qty += qty;
-          } else {
-            currentCart.push({ sku, qty });
+          if (!sku) {
+            showToast('Select a product from the dropdown first.', 'error');
+            return;
           }
-          inputQty.value = 1;
-          renderReceipt();
+          addSkuToCart(sku, parseInt(inputQty.value, 10) || 1);
+        });
+
+        // Quick Add from Catalogue Table
+        inventoryTbody.addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-quick-add]');
+          if (!btn || btn.disabled) return;
+          const sku = btn.dataset.quickAdd;
+          posSelect.value = sku;
+          updatePreview();
+          addSkuToCart(sku, 1);
         });
 
         // Quantity Stepper on Input
         btnQtyInc.addEventListener('click', () => {
-          inputQty.value = (parseInt(inputQty.value, 10) || 0) + 1;
+          const cur = parseInt(inputQty.value, 10) || 0;
+          const item = catalog[posSelect.value];
+          const maxAllowed = item ? Math.max(1, item.stock - getCartQtyForSku(item.sku)) : Infinity;
+          if (cur + 1 > maxAllowed && item) {
+            showToast(`Only ${item.stock} ${item.unit} available in stock.`, 'error');
+            return;
+          }
+          inputQty.value = cur + 1;
         });
         btnQtyDec.addEventListener('click', () => {
           const v = parseInt(inputQty.value, 10) || 1;
           if (v > 1) inputQty.value = v - 1;
         });
 
-        // Quick Chips Buttons
-        document.querySelectorAll('.quick-chip-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const sku = btn.dataset.sku;
-            if (!sku) return;
-            posSelect.value = sku;
-            updatePreview();
-            const existing = currentCart.find(i => i.sku === sku);
-            if (existing) {
-              existing.qty += 1;
-            } else {
-              currentCart.push({ sku, qty: 1 });
-            }
-            renderReceipt();
-          });
-        });
-
         // Item List Interactivity (+, -, delete)
         receiptContainer.addEventListener('click', (e) => {
+          if (cartSettled) return;
           const target = e.target.closest('button');
           if (!target) return;
 
@@ -1076,10 +1493,18 @@
             const idx = parseInt(target.dataset.removeIdx, 10);
             currentCart.splice(idx, 1);
             renderReceipt();
+            renderInventoryTable();
           } else if (target.dataset.qtyInc !== undefined) {
             const idx = parseInt(target.dataset.qtyInc, 10);
+            const entry = currentCart[idx];
+            const prod = entry && catalog[entry.sku];
+            if (prod && entry.qty + 1 > prod.stock) {
+              showToast(`Only ${prod.stock} ${prod.unit} of ${prod.name} available in stock.`, 'error');
+              return;
+            }
             currentCart[idx].qty += 1;
             renderReceipt();
+            renderInventoryTable();
           } else if (target.dataset.qtyDec !== undefined) {
             const idx = parseInt(target.dataset.qtyDec, 10);
             if (currentCart[idx].qty > 1) {
@@ -1088,16 +1513,30 @@
               currentCart.splice(idx, 1);
             }
             renderReceipt();
+            renderInventoryTable();
           }
         });
 
-        // Discount changes
+        // Discount & Search & Customer updates
         discountTypeSelect.addEventListener('change', renderReceipt);
         discountValInput.addEventListener('input', renderReceipt);
+        if (catalogSearchInput) catalogSearchInput.addEventListener('input', renderInventoryTable);
+        if (customerSearchInput) {
+          customerSearchInput.addEventListener('input', () => {
+            const val = customerSearchInput.value.trim();
+            const nameEl = document.getElementById('receipt-customer-name');
+            const metaEl = document.getElementById('receipt-customer-meta');
+            if (nameEl) nameEl.textContent = val || 'Walk-in Customer';
+            if (metaEl) metaEl.textContent = val ? 'Verified' : '+91 XXXXX XXXXX';
+          });
+        }
 
         // Payment mode buttons
         const payButtons = document.querySelectorAll('.pay-mode-btn');
         const tenderStrip = document.getElementById('payment-tender-strip');
+
+        const cashInputInitial = document.getElementById('cash-tendered-input');
+        if (cashInputInitial) cashInputInitial.addEventListener('input', updateCashChangeDue);
 
         payButtons.forEach(btn => {
           btn.addEventListener('click', () => {
@@ -1112,29 +1551,34 @@
             if (activeIcon) activeIcon.className = 'material-symbols-outlined text-[18px] text-[#C8FF00]';
 
             selectedPaymentMode = btn.dataset.mode;
-            calcPaymodeBadge.textContent = `${selectedPaymentMode} Settle`;
+            calcPaymodeBadge.textContent = cartSettled
+              ? `${selectedPaymentMode} · Paid`
+              : `${selectedPaymentMode} Settle`;
 
             if (selectedPaymentMode === 'Cash') {
               tenderStrip.innerHTML = `
           <div class="flex items-center gap-space-sm font-body">
             <span class="material-symbols-outlined text-[#C8FF00] text-[16px]">payments</span>
             <span>Cash Tendered:</span>
-            <input type="number" value="0" class="w-24 bg-surface border border-border text-ink font-mono text-[12px] px-2 py-0.5 rounded-[4px] focus:outline-none focus:border-primary-container">
+            <input id="cash-tendered-input" type="number" min="0" step="0.01" value="0" class="w-24 bg-surface border border-border text-ink font-mono text-[12px] px-2 py-0.5 rounded-[4px] focus:outline-none focus:border-primary-container">
           </div>
           <div class="flex items-center gap-space-xs font-body">
             <span class="text-ink-muted">Change Due:</span>
-            <span class="font-mono text-success text-[12px] font-medium">₹0.00</span>
+            <span id="cash-change-due" class="font-mono text-success text-[12px] font-medium">₹0.00</span>
           </div>
         `;
+              const cashInput = document.getElementById('cash-tendered-input');
+              if (cashInput) cashInput.addEventListener('input', updateCashChangeDue);
+              updateCashChangeDue();
             } else {
               tenderStrip.innerHTML = `
           <div class="flex items-center gap-space-sm font-body">
             <span class="material-symbols-outlined text-[#C8FF00] text-[16px]">qr_code_scanner</span>
-            <span>Dynamic QR generated for terminal screen display.</span>
+            <span>${esc(selectedPaymentMode)} settlement selected for this invoice.</span>
           </div>
           <div class="flex items-center gap-space-xs font-body">
-            <span class="text-ink-muted">VPA:</span>
-            <span class="font-mono text-ink">—</span>
+            <span class="text-ink-muted">Mode:</span>
+            <span class="font-mono text-ink">${esc(selectedPaymentMode)}</span>
           </div>
         `;
             }
@@ -1156,36 +1600,155 @@
           }
         });
 
-        // Action Buttons
-        document.getElementById('btn-quick-new').addEventListener('click', () => {
+        function resetDraft() {
           currentCart = [];
+          cartSettled = false;
+          document.getElementById('ticket-invoice-no').textContent = 'INV-DRAFT';
+          document.getElementById('ticket-time').textContent = formatTicketTimestamp();
           renderReceipt();
-        });
+          renderInventoryTable();
+        }
+
+        // Action Buttons
+        document.getElementById('btn-quick-new').addEventListener('click', resetDraft);
 
         document.getElementById('btn-void-bill').addEventListener('click', () => {
-            if (confirm('Void entire draft bill?')) {
-              currentCart = [];
-              renderReceipt();
-            }
-          });
+          if (!currentCart.length) return;
+          if (confirm('Void entire draft bill?')) {
+            resetDraft();
+          }
+        });
 
         document.getElementById('btn-hold-bill').addEventListener('click', () => {
-          alert('Bill held. Saved to active session park list.');
+          showToast('Bill held in current session.');
         });
 
         document.getElementById('btn-print-receipt').addEventListener('click', () => {
           window.print();
         });
 
-        document.getElementById('btn-settle-invoice').addEventListener('click', () => {
-          const invoiceNum = 'INV-2025-' + Math.floor(1000 + Math.random() * 9000);
-          document.getElementById('ticket-invoice-no').textContent = invoiceNum;
-          alert(`Success: Bill Locked & Settled! Generated ${invoiceNum} under ${selectedPaymentMode}.`);
+        // Settle Invoice & Subtract from Inventory
+        btnSettleInvoice.addEventListener('click', async () => {
+          if (isSettling) return;
+          if (cartSettled) {
+            showToast('This invoice is already settled. Reset draft or add a new item to start another bill.', 'info');
+            return;
+          }
+          if (currentCart.length === 0) {
+            showToast('Add at least one item from the catalogue before settling.', 'error');
+            return;
+          }
+
+          for (const entry of currentCart) {
+            const prod = catalog[entry.sku];
+            if (!prod || entry.qty > prod.stock) {
+              showToast(
+                prod
+                  ? `Insufficient stock for ${prod.name}: ${prod.stock} available, ${entry.qty} in bill.`
+                  : `Product ${entry.sku} is no longer available.`,
+                'error'
+              );
+              return;
+            }
+          }
+
+          const invoiceNum = `INV-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+          const billedSnapshot = currentCart.map((i) => ({ sku: i.sku, qty: i.qty }));
+
+          isSettling = true;
+          btnSettleInvoice.disabled = true;
+          const originalLabel = btnSettleInvoice.innerHTML;
+          btnSettleInvoice.innerHTML = `<span class="material-symbols-outlined text-[20px]">hourglass_top</span><span>Settling &amp; Updating Stock...</span>`;
+
+          try {
+            const res = await fetch(`${API}/bill`, {
+              method: 'POST',
+              credentials: 'include',
+              headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
+              body: JSON.stringify({
+                invoiceNo: invoiceNum,
+                paymentMode: selectedPaymentMode,
+                customer: customerSearchInput ? customerSearchInput.value.trim() : '',
+                discountAmount: lastTotalDiscount,
+                grandTotal: lastGrandTotal,
+                items: billedSnapshot.map((i) => ({ inventoryId: i.sku, qty: i.qty }))
+              })
+            });
+
+            if (res.status === 401) {
+              location.href = 'login.html';
+              return;
+            }
+
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+              showToast(data.error || 'Could not settle bill.', 'error');
+              await loadCatalogue(true);
+              return;
+            }
+
+            const updatedRows = Array.isArray(data.updatedProducts) ? data.updatedProducts : [];
+            const updatedById = new Map(updatedRows.map((r) => [r.inventory_id, r]));
+
+            // Update in-memory catalog & raw list
+            catalogList = catalogList.map((item) => {
+              const updated = updatedById.get(item.sku);
+              if (updated) return mapApiProduct(updated);
+              const billed = billedSnapshot.find((b) => b.sku === item.sku);
+              return billed ? { ...item, stock: Math.max(0, item.stock - billed.qty) } : item;
+            });
+            Object.keys(catalog).forEach((k) => delete catalog[k]);
+            catalogList.forEach((p) => { catalog[p.sku] = p; });
+
+            // Sync localStorage for inventory.html without causing double-subtraction
+            const rawForStorage = catalogList.map((p) => ({
+              inventory_id: p.sku,
+              product_name: p.name,
+              vendor_name: p.vendor,
+              unit: p.unit,
+              units_present: p.stock,
+              reorder_level: p.reorder,
+              price_wholesale: p.wholesale,
+              price_mrp: p.mrp,
+              discount_percent: p.discount
+            }));
+            syncInventoryStorage(rawForStorage, invoiceNum, billedSnapshot);
+
+            try {
+              const bills = JSON.parse(localStorage.getItem(BILLS_KEY) || '[]');
+              const nextBills = Array.isArray(bills) ? bills : [];
+              nextBills.push({
+                id: invoiceNum,
+                ts: Date.now(),
+                customer: customerSearchInput ? customerSearchInput.value.trim() : '',
+                paymentMode: selectedPaymentMode,
+                total: lastGrandTotal,
+                items: billedSnapshot
+              });
+              localStorage.setItem(BILLS_KEY, JSON.stringify(nextBills.slice(-500)));
+            } catch (e) { }
+
+            document.getElementById('ticket-invoice-no').textContent = invoiceNum;
+            document.getElementById('ticket-time').textContent = formatTicketTimestamp();
+            cartSettled = true;
+
+            renderCatalogSelect();
+            renderInventoryTable();
+            updatePreview();
+            renderReceipt();
+            showToast(`Settled ${invoiceNum} via ${selectedPaymentMode}. Inventory updated!`, 'success');
+          } catch (err) {
+            showToast('Network error while settling bill. Please try again.', 'error');
+          } finally {
+            isSettling = false;
+            btnSettleInvoice.disabled = false;
+            btnSettleInvoice.innerHTML = originalLabel;
+          }
         });
 
-        // Reset Demo Stock Utility
+        // Refresh Stock Utility
         document.getElementById('btn-reset-demo-stock').addEventListener('click', () => {
-          alert('Catalog inventory synchronized with backend.');
+          loadCatalogue(false);
         });
 
         // Keyboard shortcut listener
@@ -1195,15 +1758,25 @@
             posSelect.focus();
           } else if (e.key === 'F9') {
             e.preventDefault();
-            document.getElementById('btn-settle-invoice').click();
+            btnSettleInvoice.click();
           }
         });
 
         posSelect.addEventListener('change', updatePreview);
 
+        // Keep catalogue fresh if user returns from Catalogue or Inventory tab
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden) loadCatalogue(true);
+        });
+        window.addEventListener('storage', (e) => {
+          if (e.key === INV_KEY) loadCatalogue(true);
+        });
+
         // Initial Boot
+        hydrateReceiptHeader();
         updatePreview();
         renderReceipt();
+        loadCatalogue(true);
 
         // Smooth page transition feedback
         document.querySelectorAll('a[href$=".html"]').forEach((link) => {

@@ -662,12 +662,13 @@
       try { rawUser = localStorage.getItem('dukaanhub-user') || ''; rawBiz = localStorage.getItem('dukaanhub-business') || '' } catch (e) { }
       const parseStored = v => { if (!v) return null; try { return JSON.parse(v) } catch (e) { return v } };
       const userObj = parseStored(rawUser), bizObj = parseStored(rawBiz);
-      const displayName = typeof userObj === 'string'
-        ? userObj
-        : (userObj && (userObj.ownerName || userObj.name || userObj.email)) || (typeof bizObj === 'string' ? bizObj : (bizObj && (bizObj.name || bizObj.businessName))) || '';
-      const roleName = typeof bizObj === 'string'
+      const companyName = typeof bizObj === 'string'
         ? bizObj
-        : (bizObj && (bizObj.name || bizObj.businessName)) || (userObj && userObj.role) || '';
+        : (bizObj && (bizObj.name || bizObj.businessName)) || '';
+      const displayName = (typeof userObj === 'string'
+        ? userObj
+        : (userObj && (userObj.ownerName || userObj.name))) || companyName || (userObj && userObj.email) || '';
+      const roleName = companyName || (userObj && userObj.role) || '';
       if (displayName) {
         document.getElementById('profile-name').textContent = displayName;
         const parts = displayName.trim().split(/\s+/);
