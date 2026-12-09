@@ -45,6 +45,26 @@ CREATE TABLE IF NOT EXISTS stock_movements (
 CREATE INDEX IF NOT EXISTS stock_movements_business_date
   ON stock_movements (business_id, occurred_at DESC, id DESC);
 
+-- Persisted billed invoices for dashboard and analytics reporting
+CREATE TABLE IF NOT EXISTS sales_bills (
+  id              BIGSERIAL PRIMARY KEY,
+  business_id     INTEGER NOT NULL REFERENCES "Business"("id") ON DELETE CASCADE,
+  invoice_no      TEXT NOT NULL,
+  customer_name   TEXT,
+  payment_mode    TEXT NOT NULL DEFAULT 'Cash',
+  gross_total     NUMERIC(14,2) NOT NULL DEFAULT 0,
+  discount_amount NUMERIC(14,2) NOT NULL DEFAULT 0,
+  tax_amount      NUMERIC(14,2) NOT NULL DEFAULT 0,
+  grand_total     NUMERIC(14,2) NOT NULL DEFAULT 0,
+  cogs_total      NUMERIC(14,2) NOT NULL DEFAULT 0,
+  items           JSONB NOT NULL DEFAULT '[]'::jsonb,
+  billed_at       TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE (business_id, invoice_no)
+);
+
+CREATE INDEX IF NOT EXISTS sales_bills_business_date
+  ON sales_bills (business_id, billed_at DESC, id DESC);
+
 -- Trigger function to automatically generate per-shop inventory IDs formatted as BBBB-IIIII
 -- (e.g. 0001-00001: where 0001 is 4-digit business number, 00001 is 5-digit inventory sequence)
 CREATE OR REPLACE FUNCTION generate_inventory_id()

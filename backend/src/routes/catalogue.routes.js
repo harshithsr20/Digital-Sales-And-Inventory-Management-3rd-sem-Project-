@@ -16,6 +16,42 @@ const dbPool = new Pool({
 
 const router = express.Router();
 
+let salesBillsReady = false;
+let salesBillsPromise = null;
+async function ensureSalesBillsTable() {
+  if (salesBillsReady) return;
+  if (!salesBillsPromise) {
+    salesBillsPromise = dbPool
+      .query(
+        `CREATE TABLE IF NOT EXISTS sales_bills (
+           id              BIGSERIAL PRIMARY KEY,
+           business_id     INTEGER NOT NULL REFERENCES "Business"("id") ON DELETE CASCADE,
+           invoice_no      TEXT NOT NULL,
+           customer_name   TEXT,
+           payment_mode    TEXT NOT NULL DEFAULT 'Cash',
+           gross_total     NUMERIC(14,2) NOT NULL DEFAULT 0,
+           discount_amount NUMERIC(14,2) NOT NULL DEFAULT 0,
+           tax_amount      NUMERIC(14,2) NOT NULL DEFAULT 0,
+           grand_total     NUMERIC(14,2) NOT NULL DEFAULT 0,
+           cogs_total      NUMERIC(14,2) NOT NULL DEFAULT 0,
+           items           JSONB NOT NULL DEFAULT '[]'::jsonb,
+           billed_at       TIMESTAMPTZ NOT NULL DEFAULT now(),
+           UNIQUE (business_id, invoice_no)
+         );
+         CREATE INDEX IF NOT EXISTS sales_bills_business_date
+           ON sales_bills (business_id, billed_at DESC, id DESC);`
+      )
+      .then(() => {
+        salesBillsReady = true;
+      })
+      .catch((err) => {
+        salesBillsPromise = null;
+        throw err;
+      });
+  }
+  return salesBillsPromise;
+}
+
 // Helper to extract JWT token from Authorization header or cookies
 function getTokenFromRequest(req) {
   const authHeader = req.headers.authorization;
@@ -99,6 +135,25 @@ router.get("/movements", async (req, res) => {
   }
 });
 
+router.get("/bills", async (req, res) => {
+  try {
+    await ensureSalesBillsTable();
+    const { rows } = await dbPool.query(
+      `SELECT invoice_no, customer_name, payment_mode, gross_total, discount_amount,
+              tax_amount, grand_total, cogs_total, items, billed_at
+         FROM sales_bills
+        WHERE business_id = $1
+        ORDER BY billed_at DESC, id DESC
+        LIMIT 1000`,
+      [req.businessId]
+    );
+    return res.json(rows);
+  } catch (err) {
+    console.error("Error fetching sales bills:", err);
+    return res.status(500).json({ error: "Could not fetch sales bills" });
+  }
+});
+
 router.post("/", async (req, res) => {
   const b = req.body || {};
   const name = String(b.productName || "").trim();
@@ -167,6 +222,197 @@ router.post("/", async (req, res) => {
     if (e.code === "23505") return res.status(409).json({ error: "This product from this vendor is already in your catalogue" });
     console.error("Error inserting catalogue product:", e);
     return res.status(500).json({ error: "Could not save product" });
+  } finally {
+    if (client) client.release();
+  }
+});
+
+router.post("/bill", async (req, res) => {
+  const b = req.body || {};
+  const rawItems = Array.isArray(b.items) ? b.items : [];
+  const invoiceNo = String(b.invoiceNo || "").trim() || `INV-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+  const paymentMode = String(b.paymentMode || "Cash").trim();
+  const customer = String(b.customer || "").trim();
+
+  const qtyById = new Map();
+  for (const item of rawItems) {
+    const id = String(item?.inventoryId ?? item?.sku ?? "").trim();
+    const qty = Number(item?.qty);
+    if (!id || !Number.isInteger(qty) || qty <= 0) {
+      return res.status(400).json({ error: "Each billed item must have a valid product ID and whole-number quantity greater than 0" });
+    }
+    qtyById.set(id, (qtyById.get(id) || 0) + qty);
+  }
+
+  if (qtyById.size === 0) {
+    return res.status(400).json({ error: "Bill must contain at least one item" });
+  }
+
+  const ids = Array.from(qtyById.keys()).sort();
+  let client;
+  try {
+    await ensureSalesBillsTable();
+    client = await dbPool.connect();
+    await client.query("BEGIN");
+
+    const locked = await client.query(
+      `SELECT inventory_id, product_name, vendor_name, units_present, price_wholesale,
+              price_mrp, discount_percent, total_sales, sales_per_month
+         FROM products
+        WHERE business_id = $1 AND inventory_id = ANY($2::text[])
+        ORDER BY inventory_id
+          FOR UPDATE`,
+      [req.businessId, ids]
+    );
+
+    const byId = new Map(locked.rows.map((r) => [r.inventory_id, r]));
+    const missing = ids.filter((id) => !byId.has(id));
+    if (missing.length > 0) {
+      await client.query("ROLLBACK");
+      return res.status(404).json({ error: `Product not found in catalogue: ${missing.join(", ")}` });
+    }
+
+    for (const id of ids) {
+      const row = byId.get(id);
+      const requested = qtyById.get(id);
+      const available = Number(row.units_present) || 0;
+      if (available < requested) {
+        await client.query("ROLLBACK");
+        return res.status(409).json({
+          error: `Insufficient stock for ${row.product_name} (${id}): ${available} available, ${requested} requested`,
+        });
+      }
+    }
+
+    const now = new Date();
+    const monthKey = `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, "0")}`;
+    const reference = invoiceNo.startsWith("Bill ") ? invoiceNo : `Bill ${invoiceNo}`;
+    const noteParts = [];
+    if (paymentMode) noteParts.push(`Mode: ${paymentMode}`);
+    if (customer) noteParts.push(`Customer: ${customer}`);
+    const note = noteParts.join(" · ") || null;
+
+    const updatedProducts = [];
+    const billedItems = [];
+    let computedGrossTotal = 0;
+    let computedNetAfterItemDisc = 0;
+    let computedCogsTotal = 0;
+
+    for (const id of ids) {
+      const row = byId.get(id);
+      const qty = qtyById.get(id);
+      const nextUnits = Number(row.units_present) - qty;
+      const mrp = Number(row.price_mrp || 0);
+      const wholesale = Number(row.price_wholesale || 0);
+      const discPct = Number(row.discount_percent || 0);
+      const effectiveUnitPrice = Math.max(0, mrp * (1 - discPct / 100));
+      const itemGross = Number((mrp * qty).toFixed(2));
+      const itemSales = Number((effectiveUnitPrice * qty).toFixed(2));
+      const itemCogs = Number((Math.max(0, wholesale) * qty).toFixed(2));
+
+      computedGrossTotal += itemGross;
+      computedNetAfterItemDisc += itemSales;
+      computedCogsTotal += itemCogs;
+
+      billedItems.push({
+        inventoryId: id,
+        productName: row.product_name,
+        vendorName: row.vendor_name || "",
+        qty,
+        unitPrice: Number(effectiveUnitPrice.toFixed(2)),
+        wholesalePrice: Number(wholesale.toFixed(2)),
+        lineTotal: itemSales,
+      });
+
+      const salesMap = row.sales_per_month && typeof row.sales_per_month === "object" ? { ...row.sales_per_month } : {};
+      salesMap[monthKey] = Number(((Number(salesMap[monthKey]) || 0) + itemSales).toFixed(2));
+
+      let maxMonth = monthKey;
+      let maxVal = -1;
+      for (const [m, v] of Object.entries(salesMap)) {
+        const num = Number(v) || 0;
+        if (num > maxVal) {
+          maxVal = num;
+          maxMonth = m;
+        }
+      }
+      const nextTotalSales = Number(((Number(row.total_sales) || 0) + itemSales).toFixed(2));
+
+      const updated = await client.query(
+        `UPDATE products
+            SET units_present = $1,
+                total_sales = $2,
+                sales_per_month = $3::jsonb,
+                max_sales_month = $4,
+                updated_at = NOW()
+          WHERE business_id = $5 AND inventory_id = $6
+          RETURNING inventory_id, product_name, vendor_name, units_present,
+                    price_wholesale, price_mrp, discount_percent, unit, reorder_level,
+                    total_sales, sales_per_month, max_sales_month, created_at`,
+        [nextUnits, nextTotalSales, JSON.stringify(salesMap), maxMonth, req.businessId, id]
+      );
+      updatedProducts.push(updated.rows[0]);
+
+      await client.query(
+        `INSERT INTO stock_movements
+           (business_id, inventory_id, movement_type, quantity, reference, note, occurred_at)
+         VALUES ($1, $2, 'OUT', $3, $4, $5, NOW())`,
+        [req.businessId, id, -qty, reference, note]
+      );
+    }
+
+    const reqDiscount = Number(b.discountAmount);
+    const discountAmount = Number.isFinite(reqDiscount) && reqDiscount >= 0
+      ? Number(reqDiscount.toFixed(2))
+      : Number(Math.max(0, computedGrossTotal - computedNetAfterItemDisc).toFixed(2));
+    const reqGrandTotal = Number(b.grandTotal);
+    const grandTotal = Number.isFinite(reqGrandTotal) && reqGrandTotal >= 0
+      ? Number(reqGrandTotal.toFixed(2))
+      : Number(Math.max(0, computedGrossTotal - discountAmount).toFixed(2));
+    const reqTax = Number(b.taxAmount);
+    const taxAmount = Number.isFinite(reqTax) && reqTax >= 0 ? Number(reqTax.toFixed(2)) : 0;
+
+    const billResult = await client.query(
+      `INSERT INTO sales_bills
+         (business_id, invoice_no, customer_name, payment_mode, gross_total, discount_amount,
+          tax_amount, grand_total, cogs_total, items, billed_at)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10::jsonb, NOW())
+       ON CONFLICT (business_id, invoice_no) DO UPDATE SET
+         customer_name = EXCLUDED.customer_name,
+         payment_mode = EXCLUDED.payment_mode,
+         gross_total = EXCLUDED.gross_total,
+         discount_amount = EXCLUDED.discount_amount,
+         tax_amount = EXCLUDED.tax_amount,
+         grand_total = EXCLUDED.grand_total,
+         cogs_total = EXCLUDED.cogs_total,
+         items = EXCLUDED.items
+       RETURNING invoice_no, customer_name, payment_mode, gross_total, discount_amount,
+                 tax_amount, grand_total, cogs_total, items, billed_at`,
+      [
+        req.businessId,
+        invoiceNo,
+        customer || null,
+        paymentMode || "Cash",
+        Number(computedGrossTotal.toFixed(2)),
+        discountAmount,
+        taxAmount,
+        grandTotal,
+        Number(computedCogsTotal.toFixed(2)),
+        JSON.stringify(billedItems),
+      ]
+    );
+
+    await client.query("COMMIT");
+    return res.status(200).json({
+      invoiceNo,
+      paymentMode,
+      bill: billResult.rows[0],
+      updatedProducts,
+    });
+  } catch (err) {
+    if (client) await client.query("ROLLBACK").catch(() => {});
+    console.error("Error settling bill and deducting stock:", err);
+    return res.status(500).json({ error: "Could not settle bill and update inventory" });
   } finally {
     if (client) client.release();
   }
