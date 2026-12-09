@@ -276,12 +276,53 @@ function getAuthHeaders(extra = {}) {
   return headers;
 }
 
+function toInventoryProduct(p) {
+  return {
+    sku: p.inventory_id,
+    name: p.product_name,
+    supplier: p.vendor_name || "",
+    unit: p.unit || "pcs",
+    stock: Number(p.units_present) || 0,
+    reorder: p.reorder_level != null ? Number(p.reorder_level) : 10,
+    cost: Number(p.price_wholesale) || 0,
+    mrp: Number(p.price_mrp) || 0,
+    discount: Number(p.discount_percent) || 0
+  };
+}
+
+function syncInventoryStorage(list, addedProduct) {
+  try {
+    const raw = JSON.parse(localStorage.getItem("dukaanhub-inventory") || "null");
+    const inv = raw && Array.isArray(raw.products)
+      ? { products: raw.products, movements: Array.isArray(raw.movements) ? raw.movements : [], applied: Array.isArray(raw.applied) ? raw.applied : [] }
+      : { products: [], movements: [], applied: [] };
+
+    inv.products = list.filter((p) => p && p.inventory_id).map(toInventoryProduct);
+
+    if (addedProduct && addedProduct.inventory_id && Number(addedProduct.units_present) > 0) {
+      inv.movements.unshift({
+        id: Math.random().toString(36).slice(2, 9),
+        ts: Date.now(),
+        type: "ADJ",
+        sku: addedProduct.inventory_id,
+        qty: Number(addedProduct.units_present),
+        ref: "Opening balance",
+        note: "Added via Catalogue"
+      });
+      inv.movements = inv.movements.slice(0, 300);
+    }
+
+    localStorage.setItem("dukaanhub-inventory", JSON.stringify(inv));
+  } catch (e) { }
+}
+
 async function load() {
   try {
     const loadRes = await fetch(API, { credentials: "include", headers: getAuthHeaders() });
     if (loadRes.status === 401) { location.href = "login.html"; return; }
     if (!loadRes.ok) throw new Error();
     products = await loadRes.json();
+    syncInventoryStorage(products);
     $("listErr").classList.add("hidden");
     render();
   } catch {
@@ -315,6 +356,7 @@ form.addEventListener("submit", async (e) => {
     const data = await saveRes.json().catch(() => ({}));
     if (!saveRes.ok) throw new Error(data.error || "Could not save product");
     products.unshift(data);
+    syncInventoryStorage(products, data);
     render(data.inventory_id);
     form.reset();
     setMsg("Saved as " + data.inventory_id, true);

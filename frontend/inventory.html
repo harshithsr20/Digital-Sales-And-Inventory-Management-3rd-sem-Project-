@@ -567,8 +567,6 @@
       <section class="card interactive-card flex flex-col">
         <div class="p-4 sm:p-5 border-b border-[var(--line)] flex items-center justify-between">
           <h2 class="text-lg font-semibold">Stock Ledger</h2>
-          <button class="btn-ghost" id="btn-sim" title="Demo: simulate a bill arriving from the Billing page">Simulate
-            bill</button>
         </div>
         <ul id="ledger" class="divide-line overflow-y-auto max-h-[560px] flex-1"></ul>
       </section>
@@ -660,12 +658,23 @@
       btn.addEventListener('click', () => { const h = dr.classList.toggle('hidden'); btn.setAttribute('aria-expanded', !h) });
       document.addEventListener('keydown', e => { if (e.key === 'Escape') { dr.classList.add('hidden'); btn.setAttribute('aria-expanded', 'false') } });
 
-      let user = '', biz = ''; try { user = localStorage.getItem('dukaanhub-user') || ''; biz = localStorage.getItem('dukaanhub-business') || '' } catch (e) { }
-      if (user) {
-        document.getElementById('profile-name').textContent = user;
-        document.getElementById('profile-initials').textContent = user.trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase()
+      let rawUser = '', rawBiz = '';
+      try { rawUser = localStorage.getItem('dukaanhub-user') || ''; rawBiz = localStorage.getItem('dukaanhub-business') || '' } catch (e) { }
+      const parseStored = v => { if (!v) return null; try { return JSON.parse(v) } catch (e) { return v } };
+      const userObj = parseStored(rawUser), bizObj = parseStored(rawBiz);
+      const displayName = typeof userObj === 'string'
+        ? userObj
+        : (userObj && (userObj.ownerName || userObj.name || userObj.email)) || (typeof bizObj === 'string' ? bizObj : (bizObj && (bizObj.name || bizObj.businessName))) || '';
+      const roleName = typeof bizObj === 'string'
+        ? bizObj
+        : (bizObj && (bizObj.name || bizObj.businessName)) || (userObj && userObj.role) || '';
+      if (displayName) {
+        document.getElementById('profile-name').textContent = displayName;
+        const parts = displayName.trim().split(/\s+/);
+        const initials = parts.length > 1 ? (parts[0][0] || '') + (parts[parts.length - 1][0] || '') : displayName.trim().slice(0, 2);
+        document.getElementById('profile-initials').textContent = initials.toUpperCase();
       }
-      if (biz) document.getElementById('profile-role').textContent = biz;
+      if (roleName) document.getElementById('profile-role').textContent = roleName;
 
       document.getElementById('logout-btn').addEventListener('click', async () => {
         try { ['dukaanhub-token', 'dukaanhub-business', 'dukaanhub-user'].forEach(k => localStorage.removeItem(k)) } catch (e) { }
@@ -687,34 +696,92 @@
        dukaanhub-bills     : [ { id, ts, items:[{sku, qty}] } ]   <- written by billingPage.html
     */
     const INV_KEY = 'dukaanhub-inventory', BILLS_KEY = 'dukaanhub-bills';
+    const host = window.location.hostname || 'localhost';
+    const isBackendHost = window.location.protocol.startsWith('http') && window.location.port === '5000';
+    const API = isBackendHost ? '/api/products' : `http://${host}:5000/api/products`;
     const $ = s => document.querySelector(s);
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const inr = n => '₹' + Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 });
     const uid = () => Math.random().toString(36).slice(2, 9);
 
-    const SEED = {
-      products: [
-        { sku: 'POS-3301', name: 'Aashirvaad Atta 10kg', unit: 'bags', stock: 64, reorder: 20, cost: 412, supplier: 'Sharma Traders' },
-        { sku: 'POS-3302', name: 'Tata Salt 1kg', unit: 'pkts', stock: 140, reorder: 50, cost: 22, supplier: 'Sharma Traders' },
-        { sku: 'POS-3303', name: 'Fortune Sunflower Oil 1L', unit: 'pouches', stock: 18, reorder: 30, cost: 118, supplier: 'Gupta Wholesale' },
-        { sku: 'POS-3304', name: 'Maggi Noodles 12-pack', unit: 'cartons', stock: 9, reorder: 15, cost: 144, supplier: 'Gupta Wholesale' },
-        { sku: 'POS-3305', name: 'Toor Dal 1kg', unit: 'pkts', stock: 0, reorder: 25, cost: 138, supplier: 'Kisan Agro' },
-        { sku: 'POS-3306', name: 'Surf Excel 1kg', unit: 'pkts', stock: 52, reorder: 20, cost: 118, supplier: 'Hindustan Dist.' },
-        { sku: 'POS-3307', name: 'Parle-G 800g', unit: 'pkts', stock: 85, reorder: 40, cost: 68, supplier: 'Hindustan Dist.' },
-        { sku: 'POS-3308', name: 'Amul Butter 500g', unit: 'pcs', stock: 23, reorder: 24, cost: 265, supplier: 'Amul Depot' }
-      ], movements: [], applied: []
-    };
+    function getAuthHeaders(extra = {}) {
+      const headers = { ...extra };
+      try {
+        const token = localStorage.getItem('dukaanhub-token');
+        if (token) headers['Authorization'] = 'Bearer ' + token;
+      } catch (e) { }
+      return headers;
+    }
+
+    function fromApiProduct(r) {
+      return {
+        sku: r.inventory_id,
+        name: r.product_name,
+        supplier: r.vendor_name || '',
+        unit: r.unit || 'pcs',
+        stock: Number(r.units_present) || 0,
+        reorder: r.reorder_level != null ? Number(r.reorder_level) : 10,
+        cost: Number(r.price_wholesale) || 0,
+        mrp: Number(r.price_mrp) || 0,
+        discount: Number(r.discount_percent) || 0
+      };
+    }
 
     let S = load();
     function load() {
-      try { const r = JSON.parse(localStorage.getItem(INV_KEY)); if (r && r.products) return r } catch (e) { }
-      const s = JSON.parse(JSON.stringify(SEED)); s.movements = s.products.map(p => ({ id: uid(), ts: Date.now(), type: 'ADJ', sku: p.sku, qty: p.stock, ref: 'Opening balance', note: '' })); return s
+      try {
+        const r = JSON.parse(localStorage.getItem(INV_KEY));
+        if (r && Array.isArray(r.products)) {
+          return {
+            products: r.products,
+            movements: Array.isArray(r.movements) ? r.movements : [],
+            applied: Array.isArray(r.applied) ? r.applied : []
+          };
+        }
+      } catch (e) { }
+      return { products: [], movements: [], applied: [] };
     }
     function save() { try { localStorage.setItem(INV_KEY, JSON.stringify(S)) } catch (e) { } }
     const find = sku => S.products.find(p => p.sku === sku);
     const status = p => p.stock <= 0 ? 'out' : p.stock <= p.reorder ? 'low' : 'ok';
 
     function addMove(type, sku, qty, ref, note = '') { S.movements.unshift({ id: uid(), ts: Date.now(), type, sku, qty, ref, note }); S.movements = S.movements.slice(0, 300) }
+
+    let syncing = false;
+    async function syncFromApi() {
+      if (syncing) return false;
+      syncing = true;
+      try {
+        const [prodRes, movRes] = await Promise.all([
+          fetch(API, { credentials: 'include', headers: getAuthHeaders() }),
+          fetch(API + '/movements', { credentials: 'include', headers: getAuthHeaders() }).catch(() => null)
+        ]);
+        if (!prodRes.ok) return false;
+        const rows = await prodRes.json();
+        if (!Array.isArray(rows)) return false;
+        S.products = rows.map(fromApiProduct);
+        if (movRes && movRes.ok) {
+          const movRows = await movRes.json();
+          if (Array.isArray(movRows)) {
+            S.movements = movRows.map((m, idx) => ({
+              id: `${m.inventory_id}-${m.occurred_at || idx}-${idx}`,
+              ts: m.occurred_at ? new Date(m.occurred_at).getTime() : Date.now(),
+              type: m.movement_type,
+              sku: m.inventory_id,
+              qty: Number(m.quantity) || 0,
+              ref: m.reference || (m.movement_type === 'IN' ? 'Stock receipt' : m.movement_type === 'OUT' ? 'Bill' : 'Adjustment'),
+              note: m.note || ''
+            }));
+          }
+        }
+        save();
+        return true;
+      } catch (e) {
+        return false;
+      } finally {
+        syncing = false;
+      }
+    }
 
     /* ---- Bills → stock deduction ---- */
     function applyBill(bill) {
@@ -756,7 +823,9 @@
       <span class="badge ${out.length ? 'b-out' : 'b-low'}"><span class="dot pulse"></span>${al.length} ALERT${al.length > 1 ? 'S' : ''}</span>
       <span class="text-sm font-medium">Restock needed</span></div>
     <div class="p-3 flex flex-wrap gap-2">${al.map(p => `<button data-recv="${esc(p.sku)}" class="badge ${status(p) === 'out' ? 'b-out' : 'b-low'} !py-1.5 !px-2.5 cursor-pointer hover:brightness-125">${esc(p.name)} · ${p.stock}/${p.reorder} ${esc(p.unit)} → reorder</button>`).join('')}</div></div>` :
-        `<div class="card px-4 py-3 flex items-center gap-2"><span class="badge b-ok"><span class="dot"></span>ALL CLEAR</span><span class="text-sm text-[var(--muted)]">Every product is above its reorder level.</span></div>`;
+        (P.length
+          ? `<div class="card px-4 py-3 flex items-center gap-2"><span class="badge b-ok"><span class="dot"></span>ALL CLEAR</span><span class="text-sm text-[var(--muted)]">Every product is above its reorder level.</span></div>`
+          : `<div class="card px-4 py-3 flex items-center gap-2"><span class="badge b-meta"><span class="dot"></span>NO STOCK DATA</span><span class="text-sm text-[var(--muted)]">Add a SKU or receive stock to start monitoring inventory levels.</span></div>`);
 
       // toast on newly-low items
       const nowLow = new Set(al.map(p => p.sku));
@@ -765,8 +834,10 @@
       prevLow = nowLow; try { sessionStorage.setItem('inv-low', JSON.stringify([...nowLow])) } catch (e) { }
 
       // table
-      const rows = P.filter(p => (filter === 'all' || status(p) === filter) && (!q || (p.name + p.sku).toLowerCase().includes(q)));
-      $('#empty').classList.toggle('hidden', rows.length > 0);
+      const rows = P.filter(p => (filter === 'all' || status(p) === filter) && (!q || (p.name + ' ' + p.sku + ' ' + (p.supplier || '')).toLowerCase().includes(q)));
+      const emptyEl = $('#empty');
+      emptyEl.textContent = P.length ? 'No products match.' : 'No products in inventory yet.';
+      emptyEl.classList.toggle('hidden', rows.length > 0);
       $('#stock-body').innerHTML = rows.map(p => {
         const st = status(p), pct = Math.min(100, p.reorder ? p.stock / (p.reorder * 2) * 100 : 100);
         const col = st === 'out' ? 'var(--danger)' : st === 'low' ? 'var(--warn)' : 'var(--success)';
@@ -774,7 +845,7 @@
       <td class="px-5 py-3"><div class="font-medium">${esc(p.name)}</div><div class="mono text-[11px] text-[var(--muted)]">SKU: ${esc(p.sku)} · ${esc(p.supplier || '—')}</div></td>
       <td class="px-3 py-3 text-right"><div class="mono font-semibold">${p.stock} <span class="text-[var(--muted)] font-normal text-xs">${esc(p.unit)}</span></div><div class="stockbar mt-1.5 ml-auto w-20"><i style="width:${pct}%;background:${col}"></i></div></td>
       <td class="px-3 py-3 text-right mono text-[var(--muted)]">${p.reorder}</td>
-      <td class="px-3 py-3 text-right mono">${inr(p.cost)}</td>
+      <td class="px-3 py-3 text-right"><div class="mono">${inr(p.cost)}</div>${p.mrp > 0 ? `<div class="mono text-[11px] text-[var(--muted)]">MRP ${inr(p.mrp)}${p.discount > 0 ? ` · ${p.discount}% off` : ''}</div>` : ''}</td>
       <td class="px-3 py-3"><span class="badge ${st === 'ok' ? 'b-ok' : st === 'low' ? 'b-low' : 'b-out'}">${st === 'ok' ? 'IN STOCK' : st === 'low' ? 'LOW' : 'OUT'}</span></td>
       <td class="px-5 py-3 text-right whitespace-nowrap"><button class="btn-ghost" data-recv="${esc(p.sku)}">+ Receive</button> <button class="btn-ghost" data-adj="${esc(p.sku)}">Adjust</button></td></tr>`
       }).join('');
@@ -807,75 +878,143 @@
     /* Receive stock */
     function skuOptions(sel) { return S.products.map(p => `<option value="${esc(p.sku)}" ${p.sku === sel ? 'selected' : ''}>${esc(p.name)} (${esc(p.sku)})</option>`).join('') }
     function addLine(sel) {
-      const d = document.createElement('div'); d.className = 'grid grid-cols-12 gap-2 items-center';
       const p = find(sel) || S.products[0];
+      if (!p) return;
+      const d = document.createElement('div'); d.className = 'grid grid-cols-12 gap-2 items-center';
       d.innerHTML = `<select class="field col-span-6">${skuOptions(p.sku)}</select>
     <input class="field mono col-span-2" type="number" min="1" placeholder="Qty" required>
-    <input class="field mono col-span-3" type="number" min="0" step="0.01" placeholder="Cost ₹" value="${product.cost}">
+    <input class="field mono col-span-3" type="number" min="0" step="0.01" placeholder="Cost ₹" value="${p.cost}">
     <button type="button" class="btn-ghost col-span-1 justify-center" title="Remove">✕</button>`;
-      d.querySelector('select').addEventListener('change', e => { d.children[2].value = find(e.target.value).cost; total() });
+      d.querySelector('select').addEventListener('change', e => { const m = find(e.target.value); if (m) d.children[2].value = m.cost; total() });
       d.querySelector('button').addEventListener('click', () => { if ($('#r-lines').children.length > 1) { d.remove(); total() } });
       d.querySelectorAll('input').forEach(i => i.addEventListener('input', total));
       $('#r-lines').appendChild(d); total();
     }
     function total() { let t = 0;[...$('#r-lines').children].forEach(d => t += (+d.children[1].value || 0) * (+d.children[2].value || 0)); $('#r-total').textContent = inr(t) }
     function openReceive(sku) {
+      if (!S.products.length) return toast('Add a product SKU first');
       $('#r-lines').innerHTML = ''; $('#r-date').value = new Date().toISOString().slice(0, 10);
       const p = find(sku); $('#r-supplier').value = p?.supplier || ''; $('#r-ref').value = '';
       addLine(sku); $('#dlg-receive').showModal();
     }
     $('#btn-receive').addEventListener('click', () => openReceive());
     $('#r-addline').addEventListener('click', () => addLine());
-    $('#form-receive').addEventListener('submit', e => {
+    $('#form-receive').addEventListener('submit', async () => {
       const sup = $('#r-supplier').value.trim(), ref = $('#r-ref').value.trim(), date = $('#r-date').value;
       let n = 0;
+      const jobs = [];
       [...$('#r-lines').children].forEach(d => {
         const sku = d.children[0].value, qty = Math.floor(+d.children[1].value), cost = +d.children[2].value;
         const p = find(sku); if (!p || !(qty > 0)) return;
         p.stock += qty; if (cost > 0) p.cost = cost; if (sup) p.supplier = sup;
         addMove('IN', sku, qty, `${ref} · ${sup}`, 'Received ' + date); n++;
+        jobs.push(fetch(`${API}/${encodeURIComponent(sku)}/movements`, {
+          method: 'POST',
+          credentials: 'include',
+          headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
+          body: JSON.stringify({
+            type: 'IN',
+            quantity: qty,
+            unitCost: cost > 0 ? cost : null,
+            supplier: sup || null,
+            reference: ref,
+            note: 'Received ' + date,
+            occurredAt: date
+          })
+        }).catch(() => null));
       });
-      if (n) { save(); render(); toast(`Recorded ${n} line${n > 1 ? 's' : ''} from ${sup}`) }
+      if (n) {
+        save(); render(); toast(`Recorded ${n} line${n > 1 ? 's' : ''} from ${sup}`);
+        await Promise.all(jobs);
+        if (await syncFromApi()) render();
+      }
     });
 
     /* New SKU */
     $('#btn-add-sku').addEventListener('click', () => { $('#form-sku').reset(); $('#s-unit').value = 'pcs'; $('#dlg-sku').showModal() });
-    $('#form-sku').addEventListener('submit', e => {
+    $('#form-sku').addEventListener('submit', async e => {
+      e.preventDefault();
       const sku = $('#s-sku').value.trim().toUpperCase();
-      if (find(sku)) { e.preventDefault(); toast('SKU already exists'); return }
-      const p = { sku, name: $('#s-name').value.trim(), unit: $('#s-unit').value.trim() || 'pcs', stock: Math.max(0, +$('#s-stock').value || 0), reorder: Math.max(0, +$('#s-reorder').value || 0), cost: +$('#s-cost').value || 0, supplier: $('#s-supplier').value.trim() };
+      if (find(sku)) { toast('SKU already exists'); return }
+      const p = {
+        sku,
+        name: $('#s-name').value.trim(),
+        unit: $('#s-unit').value.trim() || 'pcs',
+        stock: Math.max(0, Math.floor(+$('#s-stock').value || 0)),
+        reorder: Math.max(0, Math.floor(+$('#s-reorder').value || 0)),
+        cost: +$('#s-cost').value || 0,
+        mrp: +$('#s-cost').value || 0,
+        discount: 0,
+        supplier: $('#s-supplier').value.trim()
+      };
+      try {
+        const res = await fetch(API, {
+          method: 'POST',
+          credentials: 'include',
+          headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
+          body: JSON.stringify({
+            productName: p.name,
+            vendorName: p.supplier || 'Direct',
+            unitsPresent: p.stock,
+            reorderLevel: p.reorder,
+            priceWholesale: p.cost,
+            priceMrp: p.mrp,
+            discount: 0,
+            unit: p.unit
+          })
+        });
+        if (res.ok) {
+          const created = await res.json();
+          S.products.unshift(fromApiProduct(created));
+          if (p.stock) addMove('ADJ', created.inventory_id, p.stock, 'Opening balance');
+          save(); render(); $('#dlg-sku').close(); toast('Added ' + created.product_name);
+          return;
+        }
+        if (res.status >= 400 && res.status < 500 && res.status !== 401) {
+          const err = await res.json().catch(() => ({}));
+          toast(err.error || 'Could not add product');
+          return;
+        }
+      } catch (err) { }
       S.products.push(p); if (p.stock) addMove('ADJ', sku, p.stock, 'Opening balance');
-      save(); render(); toast('Added ' + p.name);
+      save(); render(); $('#dlg-sku').close(); toast('Added ' + p.name);
     });
 
     /* Adjust */
     let adjSku = null;
-    function openAdj(sku) { adjSku = sku; const p = find(sku); $('#adj-title').textContent = 'Adjust · ' + p.name; $('#a-qty').value = p.stock; $('#a-reorder').value = p.reorder; $('#a-note').value = ''; $('#dlg-adj').showModal() }
-    $('#form-adj').addEventListener('submit', () => {
-      const p = find(adjSku), nq = Math.max(0, Math.floor(+$('#a-qty').value)), diff = nq - p.stock;
+    function openAdj(sku) { adjSku = sku; const p = find(sku); if (!p) return; $('#adj-title').textContent = 'Adjust · ' + p.name; $('#a-qty').value = p.stock; $('#a-reorder').value = p.reorder; $('#a-note').value = ''; $('#dlg-adj').showModal() }
+    $('#form-adj').addEventListener('submit', async () => {
+      const p = find(adjSku); if (!p) return;
+      const nq = Math.max(0, Math.floor(+$('#a-qty').value)), diff = nq - p.stock;
+      const note = $('#a-note').value.trim();
       p.reorder = Math.max(0, Math.floor(+$('#a-reorder').value));
-      if (diff) { p.stock = nq; addMove('ADJ', p.sku, diff, 'Manual adjustment', $('#a-note').value.trim()) }
+      if (diff) { p.stock = nq; addMove('ADJ', p.sku, diff, 'Manual adjustment', note) }
       save(); render();
-    });
-
-    /* Demo bill (remove once Billing writes to dukaanhub-bills) */
-    $('#btn-sim').addEventListener('click', () => {
-      const ps = S.products.filter(p => p.stock > 0); if (!ps.length) return toast('Nothing in stock to bill');
-      const pick = [...ps].sort(() => Math.random() - .5).slice(0, 2).map(p => ({ sku: p.sku, qty: 1 + Math.floor(Math.random() * Math.min(8, p.stock)) }));
-      const bill = { id: 'INV-' + (8000 + Math.floor(Math.random() * 999)), ts: Date.now(), items: pick };
-      let bills = []; try { bills = JSON.parse(localStorage.getItem(BILLS_KEY)) || [] } catch (e) { }
-      bills.push(bill); try { localStorage.setItem(BILLS_KEY, JSON.stringify(bills)) } catch (e) { }
-      syncBills(); render();
+      try {
+        const res = await fetch(`${API}/${encodeURIComponent(p.sku)}/movements`, {
+          method: 'POST',
+          credentials: 'include',
+          headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
+          body: JSON.stringify({
+            type: 'ADJ',
+            unitsPresent: nq,
+            reorderLevel: p.reorder,
+            reference: 'Manual adjustment',
+            note
+          })
+        });
+        if (res.ok && await syncFromApi()) render();
+      } catch (e) { }
     });
 
     /* ============ Constant checks ============
-       - on load, on tab focus, every 5s, and instantly when Billing (another tab) writes bills */
-    function tick() { syncBills(); render() }
-    window.addEventListener('storage', e => { if (e.key === BILLS_KEY) { S = load(); tick() } });
+       - on load, on tab focus, every 5s, and instantly when Catalogue or Billing writes to storage */
+    async function tick() { await syncFromApi(); syncBills(); render() }
+    window.addEventListener('storage', e => { if (e.key === BILLS_KEY || e.key === INV_KEY) { S = load(); syncBills(); render() } });
     document.addEventListener('visibilitychange', () => { if (!document.hidden) { S = load(); tick() } });
-    setInterval(() => { S = load(); tick() }, 5000);
+    setInterval(() => { tick() }, 5000);
 
-    syncBills(); save(); render(); window.__ready = true;
+    render(); tick().then(() => { window.__ready = true });
   </script>
 </body>
 
